@@ -28,7 +28,11 @@ def build_sync_plan(cfg: dict[str, Any]) -> list[dict[str, Any]]:
     plan: list[dict[str, Any]] = []
     for rel_path in contract.get("processed", {}):
         local_p = Path(resolve_data_path(rel_path, {**cfg, "storage_backend": "local"}))
-        target_uri = resolve_data_path(rel_path, hdfs_cfg)
+        target_uri = (
+            resolve_data_path(rel_path, hdfs_cfg)
+            if cfg.get("hdfs_uri")
+            else None
+        )
         size_bytes = _dir_or_file_bytes(local_p)
         plan.append(
             {
@@ -51,10 +55,11 @@ def main() -> None:
     if backend == "local":
         print(
             f"storage_backend is 'local' — DRY RUN for {len(plan)} tables "
-            f"(total {total_bytes:,} bytes / {total_bytes / (1024 * 1024):.2f} MB):"
+            f"(total {total_bytes:,} bytes / {total_bytes / (1024 * 1024):.2f} MiB):"
         )
         for item in plan:
-            print(f"  [DRY-RUN] {item['table_path']} ({item['bytes']:,} bytes) -> {item['hdfs_uri']}")
+            target = item["hdfs_uri"] or "HDFS URI not configured"
+            print(f"  [DRY-RUN] {item['table_path']} ({item['bytes']:,} bytes) -> {target}")
         return
 
     print(f"storage_backend is 'hdfs' — syncing {len(plan)} tables to {cfg['hdfs_uri']}...")

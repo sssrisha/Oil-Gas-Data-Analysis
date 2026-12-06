@@ -18,6 +18,7 @@ def load_config(config_path: str | Path | None = None) -> dict[str, Any]:
         cfg: dict[str, Any] = yaml.safe_load(f)
 
     backend = cfg.get("storage_backend", "local")
+    cfg["storage_backend"] = backend
     if backend not in ("local", "hdfs"):
         raise ValueError(f"Unsupported storage_backend: {backend!r}. Expected 'local' or 'hdfs'.")
     if backend == "hdfs" and not cfg.get("hdfs_uri"):

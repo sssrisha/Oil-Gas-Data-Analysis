@@ -106,7 +106,7 @@ def upsert_catalogue(cfg: dict[str, Any], docs: list[dict[str, Any]]) -> bool:
             coll.update_one({"table_id": doc["table_id"]}, {"$set": doc}, upsert=True)
         print(f"Upserted {len(docs)} documents into MongoDB {db_name}.{coll_name} and saved {fallback_path}")
         return True
-    except (PyMongoError, Exception):
+    except PyMongoError:
         print(f"MongoDB offline — saved {fallback_path} fallback ({len(docs)} documents)")
         return False
     finally:

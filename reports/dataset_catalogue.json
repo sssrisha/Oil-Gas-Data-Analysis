@@ -123,7 +123,7 @@
         ]
       }
     ],
-    "updated_at": "2026-12-06T11:54:31.748230+00:00"
+    "updated_at": "2026-12-06T18:26:52.441526+00:00"
   },
   {
     "table_id": "Data/processed/eia/ng",
@@ -234,7 +234,7 @@
         ]
       }
     ],
-    "updated_at": "2026-12-06T11:54:31.748230+00:00"
+    "updated_at": "2026-12-06T18:26:52.441526+00:00"
   },
   {
     "table_id": "Data/processed/eia/pet",
@@ -344,7 +344,7 @@
         ]
       }
     ],
-    "updated_at": "2026-12-06T11:54:31.748230+00:00"
+    "updated_at": "2026-12-06T18:26:52.441526+00:00"
   },
   {
     "table_id": "Data/processed/eia/seds",
@@ -456,7 +456,7 @@
         ]
       }
     ],
-    "updated_at": "2026-12-06T11:54:31.748230+00:00"
+    "updated_at": "2026-12-06T18:26:52.441526+00:00"
   },
   {
     "table_id": "Data/processed/eia_curated/crude_oil_production_intl.parquet",
@@ -580,7 +580,7 @@
         ]
       }
     ],
-    "updated_at": "2026-12-06T11:54:31.748230+00:00"
+    "updated_at": "2026-12-06T18:26:52.441526+00:00"
   },
   {
     "table_id": "Data/processed/eia_curated/crude_oil_production_us.parquet",
@@ -686,7 +686,7 @@
         ]
       }
     ],
-    "updated_at": "2026-12-06T11:54:31.748230+00:00"
+    "updated_at": "2026-12-06T18:26:52.441526+00:00"
   },
   {
     "table_id": "Data/processed/eia_curated/natural_gas_production.parquet",
@@ -816,7 +816,7 @@
         ]
       }
     ],
-    "updated_at": "2026-12-06T11:54:31.748230+00:00"
+    "updated_at": "2026-12-06T18:26:52.441526+00:00"
   },
   {
     "table_id": "Data/processed/eia_curated/oil_gas_prices.parquet",
@@ -936,7 +936,7 @@
         ]
       }
     ],
-    "updated_at": "2026-12-06T11:54:31.748230+00:00"
+    "updated_at": "2026-12-06T18:26:52.441526+00:00"
   },
   {
     "table_id": "Data/processed/goget/field_main.parquet",
@@ -1328,7 +1328,7 @@
         ]
       }
     ],
-    "updated_at": "2026-12-06T11:54:31.748230+00:00"
+    "updated_at": "2026-12-06T18:26:52.441526+00:00"
   },
   {
     "table_id": "Data/processed/goget/field_production.parquet",
@@ -1470,7 +1470,7 @@
         ]
       }
     ],
-    "updated_at": "2026-12-06T11:54:31.748230+00:00"
+    "updated_at": "2026-12-06T18:26:52.441526+00:00"
   },
   {
     "table_id": "Data/processed/goget/field_reserves.parquet",
@@ -1628,7 +1628,7 @@
         ]
       }
     ],
-    "updated_at": "2026-12-06T11:54:31.748230+00:00"
+    "updated_at": "2026-12-06T18:26:52.441526+00:00"
   },
   {
     "table_id": "Data/processed/goget/gog_fields_map.parquet",
@@ -1840,7 +1840,7 @@
         ]
       }
     ],
-    "updated_at": "2026-12-06T11:54:31.748230+00:00"
+    "updated_at": "2026-12-06T18:26:52.441526+00:00"
   },
   {
     "table_id": "Data/processed/goget/project_main.parquet",
@@ -2246,7 +2246,7 @@
         ]
       }
     ],
-    "updated_at": "2026-12-06T11:54:31.748230+00:00"
+    "updated_at": "2026-12-06T18:26:52.441526+00:00"
   },
   {
     "table_id": "Data/processed/goget/project_production.parquet",
@@ -2359,7 +2359,7 @@
         ]
       }
     ],
-    "updated_at": "2026-12-06T11:54:31.748230+00:00"
+    "updated_at": "2026-12-06T18:26:52.441526+00:00"
   },
   {
     "table_id": "Data/processed/goget/project_reserves.parquet",
@@ -2486,7 +2486,7 @@
         ]
       }
     ],
-    "updated_at": "2026-12-06T11:54:31.748230+00:00"
+    "updated_at": "2026-12-06T18:26:52.441526+00:00"
   },
   {
     "table_id": "Data/processed/kaggle/oil_gas_1932_2014.parquet",
@@ -3075,7 +3075,7 @@
         ]
       }
     ],
-    "updated_at": "2026-12-06T11:54:31.748230+00:00"
+    "updated_at": "2026-12-06T18:26:52.441526+00:00"
   },
   {
     "table_id": "Data/processed/volve/daily.parquet",
@@ -3500,7 +3500,7 @@
         ]
       }
     ],
-    "updated_at": "2026-12-06T11:54:31.748230+00:00"
+    "updated_at": "2026-12-06T18:26:52.441526+00:00"
   },
   {
     "table_id": "Data/processed/volve/monthly.parquet",
@@ -3644,6 +3644,6 @@
         ]
       }
     ],
-    "updated_at": "2026-12-06T11:54:31.748230+00:00"
+    "updated_at": "2026-12-06T18:26:52.441526+00:00"
   }
 ]
