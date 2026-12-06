@@ -59,3 +59,14 @@ def resolve_source_path(cfg: dict[str, Any], source_name: str) -> Path:
         raise KeyError(f"Unknown source {source_name!r} in config.yaml")
     p = Path(sources[source_name])
     return p if p.is_absolute() else (REPO_ROOT / p).resolve()
+
+
+def resolve_data_path(relative_subpath: str, cfg: dict[str, Any] | None = None) -> str:
+    """Resolve a relative data path for the configured storage_backend ('local' or 'hdfs')."""
+    active_cfg = cfg if cfg is not None else load_config()
+    backend = active_cfg.get("storage_backend", "local")
+    clean_rel = relative_subpath.replace("\\", "/").lstrip("/")
+    if backend == "hdfs":
+        uri = active_cfg["hdfs_uri"].rstrip("/")
+        return f"{uri}/{clean_rel}" if clean_rel else uri
+    return str((REPO_ROOT / clean_rel).resolve())

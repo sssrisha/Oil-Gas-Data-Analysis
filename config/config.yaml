@@ -3,9 +3,14 @@ processed_dir: Data/processed
 quarantine_dir: Data/quarantine
 reports_dir: reports
 storage_backend: local
-hdfs_uri: ""
+hdfs_uri: "hdfs://localhost:9000/oilgas-bda"
 java_home: "C:/Program Files/Eclipse Adoptium/jdk-17.0.20.101-hotspot"
 hadoop_home: "tools/hadoop"
+
+mongodb:
+  uri: "mongodb://localhost:27017"
+  database: "oilgas_bda"
+  collection: "dataset_catalogue"
 
 spark:
   master: "local[*]"

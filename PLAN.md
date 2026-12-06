@@ -12,7 +12,7 @@ Owners: Srisha = data engineering, storage, dashboard. Nidhishree = analytics (S
 2. [x] Profile all sources (reports/data_profile.md, reports/open_questions.md).
 3. [x] Clean to Parquet; flags and quarantine, no outlier removal (reports/cleaning_report.md).
 4. [x] EIA curated series approved by Srisha.
-5. [ ] Storage: local/hdfs switch; MongoDB dataset catalogue.
+5. [x] Storage: local/hdfs switch; MongoDB dataset catalogue.
 6. [x] Hand-off tables for Nidhishree (cleaned Parquet with fixed column names; documented in docs/interfaces.md).
 7. [ ] Analytics results from Nidhishree written back as Parquet result tables.
 8. [ ] Dashboard: pages for datasets, queries, production, operations, anomalies, drilling, EIA/world map.
