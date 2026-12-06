@@ -20,12 +20,18 @@ import streamlit as st
 from pymongo import MongoClient
 from pymongo.errors import PyMongoError
 
+from src.analytics.nl_query_translator import translate_natural_language
 from src.common.config import get_path_builder, load_config, resolve_data_path
 from src.common.spark_session import get_spark_session
 
 PANDAS_MAX_BYTES = 50 * 1024 * 1024
 PREVIEW_ROWS = 100
 SQL_DISPLAY_ROWS = 2000
+QUERY_VIEW_ALIASES = {
+    "gog_fields_map": "goget_gog_fields_map",
+    "eia_prices": "eia_curated_oil_gas_prices",
+    "kaggle_oil_gas": "kaggle_oil_gas_1932_2014",
+}
 
 PAGES = [
     "Dataset Catalogue & Explorer",
@@ -374,6 +380,10 @@ def cached_spark_views() -> Any:
         view = sql_view_name(str(doc["table_id"]))
         path = str(doc.get("resolved_path") or resolve_data_path(str(doc["table_id"]), cfg))
         spark.read.parquet(path).createOrReplaceTempView(view)
+    registered_views = {sql_view_name(str(doc["table_id"])) for doc in docs}
+    for alias, source_view in QUERY_VIEW_ALIASES.items():
+        if source_view in registered_views:
+            spark.table(source_view).createOrReplaceTempView(alias)
     return spark
 
 
@@ -927,6 +937,42 @@ def page_sql() -> None:
         st.error(str(exc))
         return
 
+    translate_and_run = False
+    with st.expander(
+        "Natural Language to Query Translator (Spark SQL • MongoDB • Cassandra CQL)"
+    ):
+        prompt = st.text_input(
+            "Describe the query",
+            placeholder="most production in Iraq",
+            key="nl_query_prompt",
+        )
+        if st.button("Translate & Run", key="nl_translate_run", type="primary"):
+            st.session_state.pop("nl_translation", None)
+            try:
+                translated = translate_natural_language(prompt)
+            except ValueError as exc:
+                st.error(str(exc))
+            else:
+                st.session_state["sql_text"] = translated["spark_sql"]
+                st.session_state["nl_translation"] = translated
+                translate_and_run = True
+
+        translated = st.session_state.get("nl_translation")
+        if translated:
+            st.caption(translated["intent_summary"])
+            mongo_column, cql_column = st.columns(2)
+            with mongo_column:
+                st.markdown("**MongoDB Query**")
+                st.code(translated["mongodb_query"], language="javascript")
+            with cql_column:
+                st.markdown("**Cassandra CQL**")
+                st.code(translated["cassandra_cql"], language="sql")
+                st.caption(translated["cassandra_note"])
+            st.caption(
+                "MongoDB and Cassandra queries are illustrative equivalents for row-level "
+                "collections/tables; this runner executes Spark SQL only."
+            )
+
     views = pd.DataFrame(
         [
             {
@@ -954,7 +1000,7 @@ def page_sql() -> None:
     st.button("Load preset into editor", on_click=_load_preset, args=(preset_sql,))
     sql_text = st.text_area("Spark SQL", height=220, key="sql_text")
     run = st.button("Run query", type="primary")
-    if not run:
+    if not run and not translate_and_run:
         _licence_caption()
         return
     try:
