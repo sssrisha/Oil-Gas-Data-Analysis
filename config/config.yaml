@@ -1,0 +1,22 @@
+raw_dir: Data/raw
+processed_dir: Data/processed
+quarantine_dir: Data/quarantine
+reports_dir: reports
+storage_backend: local
+hdfs_uri: ""
+java_home: "C:/Program Files/Eclipse Adoptium/jdk-17.0.20.101-hotspot"
+hadoop_home: "tools/hadoop"
+
+spark:
+  master: "local[*]"
+  driver_memory: "4g"
+  shuffle_partitions: 8
+
+sources:
+  Volve_Production_data: "Data/raw/Volve_Production_data"
+  PET: "Data/raw/PET"
+  NG: "Data/raw/NG"
+  SEDS: "Data/raw/SEDS"
+  INTL: "Data/raw/INTL"
+  GOGET: "Data/raw/Global-Oil-and-Gas-Extraction-Tracker-March-2026.xlsx"
+  Kaggle_OilGas_1932_2014: "Data/raw/Oil and Gas 1932-2014.csv"

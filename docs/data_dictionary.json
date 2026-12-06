@@ -1,0 +1,3507 @@
+{
+  "flag_definitions": {
+    "is_producer": "True when well_type == 'OP' (oil producer).",
+    "is_injector": "True when well_type == 'WI' (water injector).",
+    "flag_zero_pressure_onstream": "True when avg_downhole_pressure == 0 and on_stream_hrs > 0.",
+    "flag_zero_temp_onstream": "True when avg_downhole_temperature == 0 and on_stream_hrs > 0.",
+    "flag_negative_volume": "True when any of bore_oil_vol, bore_gas_vol, or bore_wat_vol < 0.",
+    "flag_onstream_gt_24": "True when on_stream_hrs > 24 (physically impossible for a 24h day).",
+    "is_invalid": "True when flag_negative_volume OR flag_onstream_gt_24 (copied to quarantine).",
+    "has_valid_coords": "True when latitude is in [-90, 90] and longitude is in [-180, 180] (both non-null)."
+  },
+  "tables": [
+    {
+      "table_path": "Data/processed/eia/intl",
+      "row_count": 5171358,
+      "column_count": 8,
+      "notes": [],
+      "columns": [
+        {
+          "name": "series_id",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "INTL.26-2-HND-MTOE.A",
+            "INTL.26-2-HND-QBTU.A",
+            "INTL.26-2-HND-TJ.A"
+          ]
+        },
+        {
+          "name": "name",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "Dry natural gas consumption, Honduras, Annual",
+            "Dry natural gas consumption, Croatia, Annual",
+            "Dry natural gas consumption, Kiribati, Annual"
+          ]
+        },
+        {
+          "name": "units",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "million metric tons of oil equivalent",
+            "quadrillion Btu",
+            "terajoules"
+          ]
+        },
+        {
+          "name": "geography",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "HND",
+            "HRV",
+            "KIR"
+          ]
+        },
+        {
+          "name": "period_raw",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "2024",
+            "2023",
+            "2022"
+          ]
+        },
+        {
+          "name": "period_date",
+          "dtype": "date",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": "1949-01-01",
+          "max": "2026-07-01",
+          "examples": [
+            "2024-01-01",
+            "2023-01-01",
+            "2022-01-01"
+          ]
+        },
+        {
+          "name": "value",
+          "dtype": "double",
+          "unit": "see units column per series",
+          "null_count": 460201,
+          "null_pct": 8.9,
+          "min": "-323450.0114944722",
+          "max": "6.394028977801784E8",
+          "examples": [
+            "0.0",
+            "82.44250806",
+            "90.34593792"
+          ]
+        },
+        {
+          "name": "frequency",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "A"
+          ]
+        }
+      ]
+    },
+    {
+      "table_path": "Data/processed/eia/ng",
+      "row_count": 1071931,
+      "column_count": 7,
+      "notes": [],
+      "columns": [
+        {
+          "name": "series_id",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "NG.RNGWHHD.M",
+            "NG.NGM_EPG0_ENG_YFLF-Z00_MMCF.M",
+            "NG.NGM_EPG0_ENG_YSPL-NPL_MMCF.M"
+          ]
+        },
+        {
+          "name": "name",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "Henry Hub Natural Gas Spot Price, Monthly",
+            "Fort Lauderdale, FL Liquefied Natural Gas Exports, Monthly",
+            "Sabine Pass, LA Liquefied Natural Gas Exports to Poland, Monthly"
+          ]
+        },
+        {
+          "name": "units",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "Dollars per Million Btu",
+            "Million Cubic Feet"
+          ]
+        },
+        {
+          "name": "period_raw",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "202610",
+            "202609",
+            "202608"
+          ]
+        },
+        {
+          "name": "period_date",
+          "dtype": "date",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": "1900-01-01",
+          "max": "2026-11-03",
+          "examples": [
+            "2026-10-01",
+            "2026-09-01",
+            "2026-08-01"
+          ]
+        },
+        {
+          "name": "value",
+          "dtype": "double",
+          "unit": "see units column per series",
+          "null_count": 50832,
+          "null_pct": 4.74,
+          "min": "-6498093.0",
+          "max": "1.38750746E8",
+          "examples": [
+            "2.99",
+            "2.95",
+            "2.78"
+          ]
+        },
+        {
+          "name": "frequency",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "M"
+          ]
+        }
+      ]
+    },
+    {
+      "table_path": "Data/processed/eia/pet",
+      "row_count": 17290335,
+      "column_count": 7,
+      "notes": [],
+      "columns": [
+        {
+          "name": "series_id",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "PET.MG1RP_R40_1.M",
+            "PET.M_EPOOR_YIY_NUS_MBBL.M",
+            "PET.MG1RP_R50_1.M"
+          ]
+        },
+        {
+          "name": "name",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "Rocky Mountain (PADD 4) Refinery and Blender Net Production of Reformulated Moto",
+            "U.S. Refinery Net Input of Biofuels (incl. Fuel Ethanol), Monthly",
+            "Rocky Mountain (PADD 4) Refinery and Blender Net Production of Reformulated Moto"
+          ]
+        },
+        {
+          "name": "units",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "Thousand Barrels"
+          ]
+        },
+        {
+          "name": "period_raw",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "202608",
+            "201910",
+            "202607"
+          ]
+        },
+        {
+          "name": "period_date",
+          "dtype": "date",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": "1859-01-01",
+          "max": "2026-11-03",
+          "examples": [
+            "2026-08-01",
+            "2019-10-01",
+            "2026-07-01"
+          ]
+        },
+        {
+          "name": "value",
+          "dtype": "double",
+          "unit": "see units column per series",
+          "null_count": 3391192,
+          "null_pct": 19.61,
+          "min": "-2568339.0",
+          "max": "6.4323294E7",
+          "examples": [
+            "1669.0",
+            "2109.0",
+            "1537.0"
+          ]
+        },
+        {
+          "name": "frequency",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "M"
+          ]
+        }
+      ]
+    },
+    {
+      "table_path": "Data/processed/eia/seds",
+      "row_count": 2554364,
+      "column_count": 7,
+      "notes": [],
+      "columns": [
+        {
+          "name": "series_id",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "SEDS.TEICD.AK.A",
+            "SEDS.TEICD.AL.A",
+            "SEDS.TEICD.AR.A"
+          ]
+        },
+        {
+          "name": "name",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "Total energy average price in the industrial sector, Alaska",
+            "Total energy average price in the industrial sector, Alabama",
+            "Total energy average price in the industrial sector, Arkansas"
+          ]
+        },
+        {
+          "name": "units",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "Dollars per million Btu",
+            "Percent",
+            "Billion Btu"
+          ]
+        },
+        {
+          "name": "period_raw",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "2024",
+            "2023",
+            "2022"
+          ]
+        },
+        {
+          "name": "period_date",
+          "dtype": "date",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": "1960-01-01",
+          "max": "2024-01-01",
+          "examples": [
+            "2024-01-01",
+            "2023-01-01",
+            "2022-01-01"
+          ]
+        },
+        {
+          "name": "value",
+          "dtype": "double",
+          "unit": "see units column per series",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": "-1.3751351E7",
+          "max": "1.03447522E8",
+          "examples": [
+            "13.42",
+            "14.74",
+            "15.95"
+          ]
+        },
+        {
+          "name": "frequency",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "A"
+          ]
+        }
+      ]
+    },
+    {
+      "table_path": "Data/processed/eia_curated/crude_oil_production_intl.parquet",
+      "row_count": 19664,
+      "column_count": 8,
+      "notes": [],
+      "columns": [
+        {
+          "name": "series_id",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "INTL.57-1-AGO-TBPD.A",
+            "INTL.57-1-ABW-TBPD.A",
+            "INTL.57-1-AFG-TBPD.A"
+          ]
+        },
+        {
+          "name": "name",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "Crude oil including lease condensate production, Angola, Annual",
+            "Crude oil including lease condensate production, Aruba, Annual",
+            "Crude oil including lease condensate production, Afghanistan, Annual"
+          ]
+        },
+        {
+          "name": "units",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "thousand barrels per day"
+          ]
+        },
+        {
+          "name": "geography",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "AGO",
+            "ABW",
+            "AFG"
+          ]
+        },
+        {
+          "name": "frequency",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "A"
+          ]
+        },
+        {
+          "name": "period_raw",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "2025",
+            "2024",
+            "2023"
+          ]
+        },
+        {
+          "name": "period_date",
+          "dtype": "date",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": "1973-01-01",
+          "max": "2025-01-01",
+          "examples": [
+            "2025-01-01",
+            "2024-01-01",
+            "2023-01-01"
+          ]
+        },
+        {
+          "name": "value",
+          "dtype": "double",
+          "unit": "see units column per series",
+          "null_count": 1321,
+          "null_pct": 6.72,
+          "min": "0.0",
+          "max": "104007.84740914834",
+          "examples": [
+            "1030.8147238615236",
+            "1135.7951564147422",
+            "1144.402146816957"
+          ]
+        }
+      ]
+    },
+    {
+      "table_path": "Data/processed/eia_curated/crude_oil_production_us.parquet",
+      "row_count": 104909,
+      "column_count": 7,
+      "notes": [],
+      "columns": [
+        {
+          "name": "series_id",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "PET.MCRFPAL2.M"
+          ]
+        },
+        {
+          "name": "name",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "Alabama Field Production of Crude Oil, Monthly"
+          ]
+        },
+        {
+          "name": "units",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "Thousand Barrels per Day"
+          ]
+        },
+        {
+          "name": "frequency",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "M"
+          ]
+        },
+        {
+          "name": "period_raw",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "202608",
+            "202607",
+            "202606"
+          ]
+        },
+        {
+          "name": "period_date",
+          "dtype": "date",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": "1859-01-01",
+          "max": "2026-08-01",
+          "examples": [
+            "2026-08-01",
+            "2026-07-01",
+            "2026-06-01"
+          ]
+        },
+        {
+          "name": "value",
+          "dtype": "double",
+          "unit": "see units column per series",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": "0.0",
+          "max": "7729783.0",
+          "examples": [
+            "8.0",
+            "9.0",
+            "12.0"
+          ]
+        }
+      ]
+    },
+    {
+      "table_path": "Data/processed/eia_curated/natural_gas_production.parquet",
+      "row_count": 103621,
+      "column_count": 9,
+      "notes": [],
+      "columns": [
+        {
+          "name": "source",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "NG"
+          ]
+        },
+        {
+          "name": "series_id",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "NG.N9011WY2.M",
+            "NG.N9012MO2.M"
+          ]
+        },
+        {
+          "name": "name",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "Wyoming Natural Gas Gross Withdrawals from Gas Wells, Monthly",
+            "Missouri Natural Gas Gross Withdrawals from Oil Wells, Monthly"
+          ]
+        },
+        {
+          "name": "units",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "Million Cubic Feet"
+          ]
+        },
+        {
+          "name": "geography",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 79951,
+          "null_pct": 77.16,
+          "min": null,
+          "max": null,
+          "examples": []
+        },
+        {
+          "name": "frequency",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "M"
+          ]
+        },
+        {
+          "name": "period_raw",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "202608",
+            "202607",
+            "202606"
+          ]
+        },
+        {
+          "name": "period_date",
+          "dtype": "date",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": "1900-01-01",
+          "max": "2026-08-01",
+          "examples": [
+            "2026-08-01",
+            "2026-07-01",
+            "2026-06-01"
+          ]
+        },
+        {
+          "name": "value",
+          "dtype": "double",
+          "unit": "see units column per series",
+          "null_count": 5063,
+          "null_pct": 4.89,
+          "min": "-4.0",
+          "max": "4.7733887E7",
+          "examples": [
+            "98100.0",
+            "93193.0",
+            "84466.0"
+          ]
+        }
+      ]
+    },
+    {
+      "table_path": "Data/processed/eia_curated/oil_gas_prices.parquet",
+      "row_count": 193633,
+      "column_count": 8,
+      "notes": [],
+      "columns": [
+        {
+          "name": "source",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "NG"
+          ]
+        },
+        {
+          "name": "series_id",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "NG.N3010SD3.M",
+            "NG.N3050KS3.M"
+          ]
+        },
+        {
+          "name": "name",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "South Dakota Price of Natural Gas Delivered to Residential Consumers, Monthly",
+            "Natural Gas Citygate Price in Kansas, Monthly"
+          ]
+        },
+        {
+          "name": "units",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "Dollars per Thousand Cubic Feet"
+          ]
+        },
+        {
+          "name": "frequency",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "M"
+          ]
+        },
+        {
+          "name": "period_raw",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "202608",
+            "202607",
+            "202606"
+          ]
+        },
+        {
+          "name": "period_date",
+          "dtype": "date",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": "1859-01-01",
+          "max": "2026-10-01",
+          "examples": [
+            "2026-08-01",
+            "2026-07-01",
+            "2026-06-01"
+          ]
+        },
+        {
+          "name": "value",
+          "dtype": "double",
+          "unit": "see units column per series",
+          "null_count": 32054,
+          "null_pct": 16.55,
+          "min": "-3.26",
+          "max": "152.45",
+          "examples": [
+            "18.07",
+            "17.77",
+            "15.26"
+          ]
+        }
+      ]
+    },
+    {
+      "table_path": "Data/processed/goget/field_main.parquet",
+      "row_count": 7673,
+      "column_count": 27,
+      "notes": [],
+      "columns": [
+        {
+          "name": "unit_id",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "L100000321006",
+            "L100000321014",
+            "L100000309306"
+          ]
+        },
+        {
+          "name": "unit_name",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "10097UUU/Athabasca Oil Asset (Alberta, Canada)",
+            "10103FF/Cold Lake Oil Asset (Alberta, Canada)",
+            "10159A/Athabasca Oil and Gas Asset (Alberta, Canada)"
+          ]
+        },
+        {
+          "name": "unit_name_local_script",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 5579,
+          "null_pct": 72.71,
+          "min": null,
+          "max": null,
+          "examples": [
+            "25 de Mayo - Medanito Sudeste LP",
+            "25 de Mayo - Medanito Sudeste RN",
+            "Mustakillikning 25 yilligi"
+          ]
+        },
+        {
+          "name": "fuel_type",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "oil",
+            "oil and gas",
+            "gas"
+          ]
+        },
+        {
+          "name": "country_area",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "Canada",
+            "Norway",
+            "Argentina"
+          ]
+        },
+        {
+          "name": "subnational_unit",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 2885,
+          "null_pct": 37.6,
+          "min": null,
+          "max": null,
+          "examples": [
+            "Alberta",
+            "La Pampa",
+            "Rio Negro"
+          ]
+        },
+        {
+          "name": "production_type",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 2530,
+          "null_pct": 32.97,
+          "min": null,
+          "max": null,
+          "examples": [
+            "unconventional",
+            "conventional"
+          ]
+        },
+        {
+          "name": "status",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 213,
+          "null_pct": 2.78,
+          "min": null,
+          "max": null,
+          "examples": [
+            "operating",
+            "discovered",
+            "in-development"
+          ]
+        },
+        {
+          "name": "status_detail",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 7549,
+          "null_pct": 98.38,
+          "min": null,
+          "max": null,
+          "examples": [
+            "ramp up",
+            "decline",
+            "complete"
+          ]
+        },
+        {
+          "name": "status_year",
+          "dtype": "double",
+          "unit": "\u2014",
+          "null_count": 222,
+          "null_pct": 2.89,
+          "min": "1973.0",
+          "max": "2027.0",
+          "examples": [
+            "2023.0",
+            "2020.0",
+            "2022.0"
+          ]
+        },
+        {
+          "name": "discovery_year",
+          "dtype": "double",
+          "unit": "\u2014",
+          "null_count": 2459,
+          "null_pct": 32.05,
+          "min": "1887.0",
+          "max": "2025.0",
+          "examples": [
+            "2021.0",
+            "2023.0",
+            "1975.0"
+          ]
+        },
+        {
+          "name": "fid_year",
+          "dtype": "double",
+          "unit": "\u2014",
+          "null_count": 7017,
+          "null_pct": 91.45,
+          "min": "1975.0",
+          "max": "2026.0",
+          "examples": [
+            "2024.0",
+            "1981.0",
+            "2023.0"
+          ]
+        },
+        {
+          "name": "production_start_year",
+          "dtype": "double",
+          "unit": "\u2014",
+          "null_count": 5301,
+          "null_pct": 69.09,
+          "min": "1896.0",
+          "max": "2027.0",
+          "examples": [
+            "2018.0",
+            "2016.0",
+            "2007.0"
+          ]
+        },
+        {
+          "name": "operator",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 1273,
+          "null_pct": 16.59,
+          "min": null,
+          "max": null,
+          "examples": [
+            "Canadian Natural Resources",
+            "Strathcona Resources",
+            "MEG Energy"
+          ]
+        },
+        {
+          "name": "owners",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 3752,
+          "null_pct": 48.9,
+          "min": null,
+          "max": null,
+          "examples": [
+            "Sval Energi AS [20%]; Equinor Energy AS [30%]; Aker BP ASA [50%]",
+            "Altmax Holding; Gazprom PJSC; Uzbekneftegaz JSC",
+            "Petoro AS [20%]; DNO Norge [20%]; Equinor Energy AS [60%]"
+          ]
+        },
+        {
+          "name": "parents",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 3752,
+          "null_pct": 48.9,
+          "min": null,
+          "max": null,
+          "examples": [
+            "Aker BP ASA [50.0%]; Equinor ASA [30.0%]; DNO ASA",
+            "Altmax Holding; Gazprom PJSC; Government of Uzbekistan; Uzbekneftegaz JSC",
+            "Equinor ASA [60.0%]; DNO ASA [20.0%]; Petoro AS [20.0%]"
+          ]
+        },
+        {
+          "name": "government_unit_id",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 4053,
+          "null_pct": 52.82,
+          "min": null,
+          "max": null,
+          "examples": [
+            "NPDID: 39073001",
+            "NPDID: 34833011, NPDID: 38653902",
+            "NPDID: 42002486"
+          ]
+        },
+        {
+          "name": "wiki_url_project",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 5150,
+          "null_pct": 67.12,
+          "min": null,
+          "max": null,
+          "examples": [
+            "https://www.gem.wiki/Athabasca_Oil_Project_(Canada)",
+            "https://www.gem.wiki/Cold_Lake_Oil_Project_(Canada)",
+            "https://www.gem.wiki/Peace_River_Area_2_Oil_Project_(Canada)"
+          ]
+        },
+        {
+          "name": "wiki_url_field",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "https://www.gem.wiki/10097UUU/Athabasca_Oil_Asset_(Alberta,_Canada)",
+            "https://www.gem.wiki/10103FF/Cold_Lake_Oil_Asset_(Alberta,_Canada)",
+            "https://www.gem.wiki/10159A/Athabasca_Oil_and_Gas_Asset_(Alberta,_Canada)"
+          ]
+        },
+        {
+          "name": "name_other",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 7155,
+          "null_pct": 93.25,
+          "min": null,
+          "max": null,
+          "examples": [
+            "\u041c\u0443\u0441\u0442\u0430\u043a\u0438\u043b\u043b\u0438\u043a-25, 25 \u043b\u0435\u0442 \u041d\u0435\u0437\u0430\u0432\u0438\u0441\u0438\u043c\u043e\u0441\u0442\u0438, \u041c-25",
+            "R\u00f8ver North",
+            "Dugong"
+          ]
+        },
+        {
+          "name": "latitude",
+          "dtype": "double",
+          "unit": "decimal degrees (-90..90)",
+          "null_count": 618,
+          "null_pct": 8.05,
+          "min": "-53.971",
+          "max": "75.3661",
+          "examples": [
+            "54.534",
+            "55.668",
+            "57.222"
+          ]
+        },
+        {
+          "name": "longitude",
+          "dtype": "double",
+          "unit": "decimal degrees (-180..180)",
+          "null_count": 618,
+          "null_pct": 8.05,
+          "min": "-152.129",
+          "max": "174.361",
+          "examples": [
+            "-110.3941",
+            "-110.75",
+            "-111.032"
+          ]
+        },
+        {
+          "name": "location_accuracy",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 617,
+          "null_pct": 8.04,
+          "min": null,
+          "max": null,
+          "examples": [
+            "exact",
+            "approximate"
+          ]
+        },
+        {
+          "name": "onshore_offshore",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "onshore",
+            "unknown",
+            "offshore"
+          ]
+        },
+        {
+          "name": "field_outline_wkt",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 6563,
+          "null_pct": 85.53,
+          "min": null,
+          "max": null,
+          "examples": [
+            "POLYGON ((2.1826311727593604 58.71625244953658, 2.180688100265388 58.71643261255",
+            "MULTIPOLYGON (((-67.7454608478854 -38.0953096743384,-67.7566561130628 -38.095435",
+            "MULTIPOLYGON (((3.80776090484754 55.3441034872457,3.80301235050229 55.3440746498"
+          ]
+        },
+        {
+          "name": "basin",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 5332,
+          "null_pct": 69.49,
+          "min": null,
+          "max": null,
+          "examples": [
+            "Neuquina",
+            "West Siberian",
+            "Campos"
+          ]
+        },
+        {
+          "name": "blocks",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 5347,
+          "null_pct": 69.69,
+          "min": null,
+          "max": null,
+          "examples": [
+            "PL359",
+            "25 de Mayo - Medanito Sud Este LP",
+            "25 de Mayo - Medanito Sud Este RN"
+          ]
+        }
+      ]
+    },
+    {
+      "table_path": "Data/processed/goget/field_production.parquet",
+      "row_count": 11834,
+      "column_count": 9,
+      "notes": [],
+      "columns": [
+        {
+          "name": "unit_id",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "L100000321006",
+            "L100000321014",
+            "L100000321011"
+          ]
+        },
+        {
+          "name": "unit_name",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "10097UUU/Athabasca Oil Asset (Alberta, Canada)",
+            "10103FF/Cold Lake Oil Asset (Alberta, Canada)",
+            "10419YY/Athabasca Oil Asset (Alberta, Canada)"
+          ]
+        },
+        {
+          "name": "country_area",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "Canada",
+            "Norway",
+            "Argentina"
+          ]
+        },
+        {
+          "name": "fuel_description",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "oil",
+            "gas",
+            "NGL"
+          ]
+        },
+        {
+          "name": "quantity_original",
+          "dtype": "double",
+          "unit": "see units_original column",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": "0.0",
+          "max": "5.90973126E8",
+          "examples": [
+            "18029.6",
+            "3290.0",
+            "7773.7"
+          ]
+        },
+        {
+          "name": "units_original",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "m\u00b3/d",
+            "million Sm\u00b3/y",
+            "billion Sm\u00b3/y"
+          ]
+        },
+        {
+          "name": "quantity_converted",
+          "dtype": "double",
+          "unit": "see units_converted column",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": "0.0",
+          "max": "59000.0",
+          "examples": [
+            "41.392",
+            "7.553",
+            "17.847"
+          ]
+        },
+        {
+          "name": "units_converted",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "million bbl/y",
+            "million m\u00b3/y",
+            "million boe/y"
+          ]
+        },
+        {
+          "name": "data_year",
+          "dtype": "double",
+          "unit": "\u2014",
+          "null_count": 20,
+          "null_pct": 0.17,
+          "min": "1975.0",
+          "max": "2029.0",
+          "examples": [
+            "2023.0",
+            "2020.0",
+            "2024.0"
+          ]
+        }
+      ]
+    },
+    {
+      "table_path": "Data/processed/goget/field_reserves.parquet",
+      "row_count": 7060,
+      "column_count": 10,
+      "notes": [
+        "Reserves classification labels are inconsistent across rows and must NOT be summed."
+      ],
+      "columns": [
+        {
+          "name": "unit_id",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "L100000318123",
+            "L100000313899",
+            "L100000320775"
+          ]
+        },
+        {
+          "name": "unit_name",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "16/1-34 S (Lillefix) Oil and Gas Field (Norway)",
+            "16/4-13 S Oil and Gas Field (Norway)",
+            "25/7-11 S (Norma) Oil and Gas Field (Norway)"
+          ]
+        },
+        {
+          "name": "country_area",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "Norway",
+            "Argentina",
+            "Uzbekistan"
+          ]
+        },
+        {
+          "name": "fuel_description",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "oil",
+            "gas",
+            "NGL"
+          ]
+        },
+        {
+          "name": "reserves_classification",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "7F",
+            "recoverable",
+            "2P reserves"
+          ]
+        },
+        {
+          "name": "quantity",
+          "dtype": "double",
+          "unit": "see units column",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": "0.0",
+          "max": "6.9589817212E11",
+          "examples": [
+            "0.86",
+            "0.09",
+            "0.03"
+          ]
+        },
+        {
+          "name": "units",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "million Sm\u00b3",
+            "billion Sm\u00b3",
+            "million tonnes"
+          ]
+        },
+        {
+          "name": "quantity_converted",
+          "dtype": "double",
+          "unit": "see units_converted column",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": "0.0",
+          "max": "6484593.0",
+          "examples": [
+            "5.409",
+            "90.0",
+            "0.348"
+          ]
+        },
+        {
+          "name": "units_converted",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "million bbl",
+            "million m\u00b3",
+            "million boe"
+          ]
+        },
+        {
+          "name": "data_year",
+          "dtype": "double",
+          "unit": "\u2014",
+          "null_count": 89,
+          "null_pct": 1.26,
+          "min": "1938.0",
+          "max": "2025.0",
+          "examples": [
+            "2023.0",
+            "2021.0",
+            "2022.0"
+          ]
+        }
+      ]
+    },
+    {
+      "table_path": "Data/processed/goget/gog_fields_map.parquet",
+      "row_count": 7673,
+      "column_count": 14,
+      "notes": [],
+      "columns": [
+        {
+          "name": "unit_id",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "L100000321006",
+            "L100000321014",
+            "L100000309306"
+          ]
+        },
+        {
+          "name": "unit_name",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "10097UUU/Athabasca Oil Asset (Alberta, Canada)",
+            "10103FF/Cold Lake Oil Asset (Alberta, Canada)",
+            "10159A/Athabasca Oil and Gas Asset (Alberta, Canada)"
+          ]
+        },
+        {
+          "name": "country_area",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "Canada",
+            "Norway",
+            "Argentina"
+          ]
+        },
+        {
+          "name": "fuel_type",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "oil",
+            "oil and gas",
+            "gas"
+          ]
+        },
+        {
+          "name": "status",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 213,
+          "null_pct": 2.78,
+          "min": null,
+          "max": null,
+          "examples": [
+            "operating",
+            "discovered",
+            "in-development"
+          ]
+        },
+        {
+          "name": "latitude",
+          "dtype": "double",
+          "unit": "decimal degrees (-90..90)",
+          "null_count": 618,
+          "null_pct": 8.05,
+          "min": "-53.971",
+          "max": "75.3661",
+          "examples": [
+            "54.534",
+            "55.668",
+            "57.222"
+          ]
+        },
+        {
+          "name": "longitude",
+          "dtype": "double",
+          "unit": "decimal degrees (-180..180)",
+          "null_count": 618,
+          "null_pct": 8.05,
+          "min": "-152.129",
+          "max": "174.361",
+          "examples": [
+            "-110.3941",
+            "-110.75",
+            "-111.032"
+          ]
+        },
+        {
+          "name": "location_accuracy",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 617,
+          "null_pct": 8.04,
+          "min": null,
+          "max": null,
+          "examples": [
+            "exact",
+            "approximate"
+          ]
+        },
+        {
+          "name": "onshore_offshore",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "onshore",
+            "unknown",
+            "offshore"
+          ]
+        },
+        {
+          "name": "has_valid_coords",
+          "dtype": "boolean",
+          "unit": "boolean flag",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "False",
+            "True"
+          ]
+        },
+        {
+          "name": "oil_million_bbl_per_y",
+          "dtype": "double",
+          "unit": "million bbl/y",
+          "null_count": 2531,
+          "null_pct": 32.99,
+          "min": "0.0",
+          "max": "518.3",
+          "examples": [
+            "41.392",
+            "7.553",
+            "17.847"
+          ]
+        },
+        {
+          "name": "oil_data_year",
+          "dtype": "bigint",
+          "unit": "\u2014",
+          "null_count": 2531,
+          "null_pct": 32.99,
+          "min": "1975",
+          "max": "2025",
+          "examples": [
+            "2023",
+            "2020",
+            "2024"
+          ]
+        },
+        {
+          "name": "gas_million_m3_per_y",
+          "dtype": "double",
+          "unit": "million m3/y",
+          "null_count": 3100,
+          "null_pct": 40.4,
+          "min": "0.0",
+          "max": "59000.0",
+          "examples": [
+            "160.0",
+            "46.11",
+            "28.058"
+          ]
+        },
+        {
+          "name": "gas_data_year",
+          "dtype": "bigint",
+          "unit": "\u2014",
+          "null_count": 3100,
+          "null_pct": 40.4,
+          "min": "1978",
+          "max": "2026",
+          "examples": [
+            "2024",
+            "2023",
+            "2025"
+          ]
+        }
+      ]
+    },
+    {
+      "table_path": "Data/processed/goget/project_main.parquet",
+      "row_count": 359,
+      "column_count": 28,
+      "notes": [],
+      "columns": [
+        {
+          "name": "project_id",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "L100000312600",
+            "L100000310966",
+            "L100000324599"
+          ]
+        },
+        {
+          "name": "project_name",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "Adrar Oil and Gas Project (Algeria)",
+            "Agbami Oil and Gas Project (Nigeria)",
+            "Ahvaz Oil Project (Iran)"
+          ]
+        },
+        {
+          "name": "project_local_script",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 253,
+          "null_pct": 70.47,
+          "min": null,
+          "max": null,
+          "examples": [
+            "Akacias",
+            "\u0410\u043c\u0430\u043d\u0433\u0435\u043b\u044c\u0434\u0438\u043d\u0441\u043a\u0430\u044f \u0433\u0440\u0443\u043f\u043f\u0430 \u043c\u0435\u0441\u0442\u043e\u0440\u043e\u0436\u0434\u0435\u043d\u0438\u0439",
+            "\u0410\u0441\u0442\u0440\u0430\u0445\u0430\u043d\u0441\u043a\u043e\u0435"
+          ]
+        },
+        {
+          "name": "fuel_type",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "oil and gas",
+            "oil",
+            "gas"
+          ]
+        },
+        {
+          "name": "country_area",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "Algeria",
+            "Nigeria",
+            "Iran"
+          ]
+        },
+        {
+          "name": "subnational_unit",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 225,
+          "null_pct": 62.67,
+          "min": null,
+          "max": null,
+          "examples": [
+            "Rajasthan",
+            "Meta",
+            "Alaska"
+          ]
+        },
+        {
+          "name": "production_type",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 31,
+          "null_pct": 8.64,
+          "min": null,
+          "max": null,
+          "examples": [
+            "conventional",
+            "unconventional",
+            "mixed"
+          ]
+        },
+        {
+          "name": "status",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 7,
+          "null_pct": 1.95,
+          "min": null,
+          "max": null,
+          "examples": [
+            "operating",
+            "in-development",
+            "discovered"
+          ]
+        },
+        {
+          "name": "status_detail",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 339,
+          "null_pct": 94.43,
+          "min": null,
+          "max": null,
+          "examples": [
+            "ramp up",
+            "actual",
+            "advanced"
+          ]
+        },
+        {
+          "name": "status_year",
+          "dtype": "double",
+          "unit": "\u2014",
+          "null_count": 9,
+          "null_pct": 2.51,
+          "min": "2013.0",
+          "max": "2026.0",
+          "examples": [
+            "2023.0",
+            "2024.0",
+            "2025.0"
+          ]
+        },
+        {
+          "name": "discovery_year",
+          "dtype": "double",
+          "unit": "\u2014",
+          "null_count": 186,
+          "null_pct": 51.81,
+          "min": "1916.0",
+          "max": "2024.0",
+          "examples": [
+            "1980.0",
+            "1998.0",
+            "1953.0"
+          ]
+        },
+        {
+          "name": "fid_year",
+          "dtype": "double",
+          "unit": "\u2014",
+          "null_count": 291,
+          "null_pct": 81.06,
+          "min": "1997.0",
+          "max": "2025.0",
+          "examples": [
+            "2024.0",
+            "2019.0",
+            "2021.0"
+          ]
+        },
+        {
+          "name": "production_start_year",
+          "dtype": "double",
+          "unit": "\u2014",
+          "null_count": 203,
+          "null_pct": 56.55,
+          "min": "1921.0",
+          "max": "2026.0",
+          "examples": [
+            "2008.0",
+            "1954.0",
+            "2021.0"
+          ]
+        },
+        {
+          "name": "operator",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 42,
+          "null_pct": 11.7,
+          "min": null,
+          "max": null,
+          "examples": [
+            "China National Petroleum",
+            "Karoon Oil and Gas Production",
+            "Vedanta"
+          ]
+        },
+        {
+          "name": "owners",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 66,
+          "null_pct": 18.38,
+          "min": null,
+          "max": null,
+          "examples": [
+            "China National Petroleum Corp [70%]",
+            "National Iranian Oil Co [100%]",
+            "Oil and Natural Gas Corporation Ltd [30%]; Vedanta Ltd [70%]"
+          ]
+        },
+        {
+          "name": "parents",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 66,
+          "null_pct": 18.38,
+          "min": null,
+          "max": null,
+          "examples": [
+            "China National Petroleum Corp [70.0%]",
+            "National Iranian Oil Co [100.0%]",
+            "Vedanta Ltd [70.0%]; Oil and Natural Gas Corporation Ltd [30.0%]"
+          ]
+        },
+        {
+          "name": "government_unit_id",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 350,
+          "null_pct": 97.49,
+          "min": null,
+          "max": null,
+          "examples": [
+            "Rosnedra License ID: \u0410\u0421\u042214553\u041d\u0420, Rosnedra License ID: \u0410\u0421\u042214552\u041d\u0420, Rosnedra Licen",
+            "ANEEL: 1620",
+            "TX RRC: 1000148164"
+          ]
+        },
+        {
+          "name": "units_list_of_i_ds",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 49,
+          "null_pct": 13.65,
+          "min": null,
+          "max": null,
+          "examples": [
+            "L100000312600",
+            "L100001061482, L100001061483",
+            "L100000312129, L100000312143"
+          ]
+        },
+        {
+          "name": "wiki_url_project",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "https://www.gem.wiki/Adrar_Oil_and_Gas_Project_(Algeria)",
+            "https://www.gem.wiki/Agbami_Oil_and_Gas_Project_(Nigeria)",
+            "https://www.gem.wiki/Ahvaz_Oil_Project_(Iran)"
+          ]
+        },
+        {
+          "name": "name_other",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 296,
+          "null_pct": 82.45,
+          "min": null,
+          "max": null,
+          "examples": [
+            "Adrar Integrated Project",
+            "Agbami-Ekoli",
+            "Ahwaz"
+          ]
+        },
+        {
+          "name": "latitude",
+          "dtype": "double",
+          "unit": "decimal degrees (-90..90)",
+          "null_count": 23,
+          "null_pct": 6.41,
+          "min": "-49.28",
+          "max": "71.7327",
+          "examples": [
+            "25.824",
+            "31.2916408",
+            "26.5646"
+          ]
+        },
+        {
+          "name": "longitude",
+          "dtype": "double",
+          "unit": "decimal degrees (-180..180)",
+          "null_count": 23,
+          "null_pct": 6.41,
+          "min": "-151.6202",
+          "max": "156.461",
+          "examples": [
+            "1.799",
+            "48.7572266",
+            "73.8344"
+          ]
+        },
+        {
+          "name": "location_accuracy",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 23,
+          "null_pct": 6.41,
+          "min": null,
+          "max": null,
+          "examples": [
+            "exact",
+            "approximate"
+          ]
+        },
+        {
+          "name": "project_location_type",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 23,
+          "null_pct": 6.41,
+          "min": null,
+          "max": null,
+          "examples": [
+            "project level location",
+            "location derived from fields"
+          ]
+        },
+        {
+          "name": "onshore_offshore",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "onshore",
+            "offshore",
+            "unknown"
+          ]
+        },
+        {
+          "name": "project_outline_wkt",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 324,
+          "null_pct": 90.25,
+          "min": null,
+          "max": null,
+          "examples": [
+            "MULTIPOLYGON (((48.4920330296193 31.496375489121,48.5243481209254 31.48535315450",
+            "MULTIPOLYGON (((105.351969 4.864219,105.351939 4.713061,105.392061 4.666669,105.",
+            "MULTIPOLYGON (((-64.5064445412703 8.68360588680504,-63.9917145642133 8.669879754"
+          ]
+        },
+        {
+          "name": "basin",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 239,
+          "null_pct": 66.57,
+          "min": null,
+          "max": null,
+          "examples": [
+            "Rajasthan",
+            "Chu-Sarysu",
+            "Surat"
+          ]
+        },
+        {
+          "name": "blocks",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 140,
+          "null_pct": 39.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "OML 127; OML 128; PML 52",
+            "RJ-ON-90/1",
+            "Cpo 9"
+          ]
+        }
+      ]
+    },
+    {
+      "table_path": "Data/processed/goget/project_production.parquet",
+      "row_count": 331,
+      "column_count": 7,
+      "notes": [],
+      "columns": [
+        {
+          "name": "project_id",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "L100000310966",
+            "L100000324599",
+            "L100000314030"
+          ]
+        },
+        {
+          "name": "project_name",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "Agbami Oil and Gas Project (Nigeria)",
+            "Ahvaz Oil Project (Iran)",
+            "Aishwariya Barmer Hill Oil Project (Rajasthan, India)"
+          ]
+        },
+        {
+          "name": "country_area",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "Nigeria",
+            "Iran",
+            "India"
+          ]
+        },
+        {
+          "name": "fuel_description",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "condensate",
+            "oil",
+            "gas"
+          ]
+        },
+        {
+          "name": "quantity_converted",
+          "dtype": "double",
+          "unit": "see units_converted column",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": "0.0",
+          "max": "259880.0",
+          "examples": [
+            "32.785",
+            "365.0",
+            "4.757"
+          ]
+        },
+        {
+          "name": "units_converted",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "million bbl/y",
+            "million m\u00b3/y",
+            "million boe/y"
+          ]
+        },
+        {
+          "name": "data_source_type",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "project level production",
+            "production summed from fields"
+          ]
+        }
+      ]
+    },
+    {
+      "table_path": "Data/processed/goget/project_reserves.parquet",
+      "row_count": 431,
+      "column_count": 8,
+      "notes": [],
+      "columns": [
+        {
+          "name": "project_id",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "L100000312464",
+            "L100000318288",
+            "L100000314110"
+          ]
+        },
+        {
+          "name": "project_name",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "North Field Oil and Gas Project (Qatar)",
+            "Galkynysh Oil and Gas Project (Turkmenistan)",
+            "South Pars Oil and Gas Project (Iran)"
+          ]
+        },
+        {
+          "name": "country_area",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "Qatar",
+            "Turkmenistan",
+            "Iran"
+          ]
+        },
+        {
+          "name": "fuel_description",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "gas",
+            "gas and condensate",
+            "oil"
+          ]
+        },
+        {
+          "name": "reserves_classification",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "confirmed reserves",
+            "gas in place",
+            "estimated recoverable reserves"
+          ]
+        },
+        {
+          "name": "quantity_converted",
+          "dtype": "double",
+          "unit": "see units_converted column",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": "0.0",
+          "max": "4.983792E7",
+          "examples": [
+            "49837920.0",
+            "27400000.0",
+            "14000000.0"
+          ]
+        },
+        {
+          "name": "units_converted",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "million m\u00b3",
+            "million bbl",
+            "million boe"
+          ]
+        },
+        {
+          "name": "data_source_type",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "project level reserves",
+            "reserves summed from fields"
+          ]
+        }
+      ]
+    },
+    {
+      "table_path": "Data/processed/kaggle/oil_gas_1932_2014.parquet",
+      "row_count": 15521,
+      "column_count": 41,
+      "notes": [
+        "Numeric production/value units are UNVERIFIED."
+      ],
+      "columns": [
+        {
+          "name": "cty_name",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "Afghanistan",
+            "Albania",
+            "Algeria"
+          ]
+        },
+        {
+          "name": "iso3numeric",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "4",
+            "8",
+            "12"
+          ]
+        },
+        {
+          "name": "id",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "AFG",
+            "ALB",
+            "DZA"
+          ]
+        },
+        {
+          "name": "year",
+          "dtype": "bigint",
+          "unit": "UNVERIFIED",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": "1932",
+          "max": "2014",
+          "examples": [
+            "1932",
+            "1933",
+            "1934"
+          ]
+        },
+        {
+          "name": "eiacty",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 1267,
+          "null_pct": 8.16,
+          "min": null,
+          "max": null,
+          "examples": [
+            "Afghanistan",
+            "Albania",
+            "Algeria"
+          ]
+        },
+        {
+          "name": "oil_prod32_14",
+          "dtype": "double",
+          "unit": "UNVERIFIED",
+          "null_count": 5418,
+          "null_pct": 34.91,
+          "min": "0.0",
+          "max": "6.16E8",
+          "examples": [
+            "0.0",
+            "1366.0",
+            "5601.0"
+          ]
+        },
+        {
+          "name": "oil_price_2000",
+          "dtype": "double",
+          "unit": "UNVERIFIED",
+          "null_count": 18,
+          "null_pct": 0.12,
+          "min": "7.879107",
+          "max": "85.1707083947",
+          "examples": [
+            "10.86086",
+            "8.815239",
+            "12.71579"
+          ]
+        },
+        {
+          "name": "oil_price_nom",
+          "dtype": "double",
+          "unit": "UNVERIFIED",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": "0.67",
+          "max": "111.669702381",
+          "examples": [
+            "0.87",
+            "0.67",
+            "1.0"
+          ]
+        },
+        {
+          "name": "oil_value_nom",
+          "dtype": "double",
+          "unit": "UNVERIFIED",
+          "null_count": 5418,
+          "null_pct": 34.91,
+          "min": "0.0",
+          "max": "4.04436922209676E11",
+          "examples": [
+            "0.0",
+            "10012.78",
+            "39823.6701"
+          ]
+        },
+        {
+          "name": "oil_value_2000",
+          "dtype": "double",
+          "unit": "UNVERIFIED",
+          "null_count": 5418,
+          "null_pct": 34.91,
+          "min": "0.0",
+          "max": "3.40195794887621E11",
+          "examples": [
+            "0.0",
+            "128694.34144224",
+            "499304.476520728"
+          ]
+        },
+        {
+          "name": "oil_value_2014",
+          "dtype": "double",
+          "unit": "UNVERIFIED",
+          "null_count": 5418,
+          "null_pct": 34.91,
+          "min": "0.0",
+          "max": "4.67692170142369E11",
+          "examples": [
+            "0.0",
+            "176925.572681011",
+            "686430.572320622"
+          ]
+        },
+        {
+          "name": "gas_prod55_14",
+          "dtype": "double",
+          "unit": "UNVERIFIED",
+          "null_count": 6709,
+          "null_pct": 43.23,
+          "min": "0.0",
+          "max": "5605.1218159943",
+          "examples": [
+            "0.0",
+            "3.4119759207",
+            "10.0463735443"
+          ]
+        },
+        {
+          "name": "gas_price_2000_mboe",
+          "dtype": "double",
+          "unit": "UNVERIFIED",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": "0.0",
+          "max": "4.87732008760436E7",
+          "examples": [
+            "0.0",
+            "12384826.4999508",
+            "13319530.6022402"
+          ]
+        },
+        {
+          "name": "gas_price_2000",
+          "dtype": "double",
+          "unit": "UNVERIFIED",
+          "null_count": 4301,
+          "null_pct": 27.71,
+          "min": "1.9950521355",
+          "max": "9.0090390295",
+          "examples": [
+            "2.2876371308",
+            "2.4602890295",
+            "2.373964135"
+          ]
+        },
+        {
+          "name": "gas_price_nom",
+          "dtype": "double",
+          "unit": "UNVERIFIED",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": "0.05",
+          "max": "7.96",
+          "examples": [
+            "0.06",
+            "0.05",
+            "0.07"
+          ]
+        },
+        {
+          "name": "gas_value_nom",
+          "dtype": "double",
+          "unit": "UNVERIFIED",
+          "null_count": 6709,
+          "null_pct": 43.23,
+          "min": "0.0",
+          "max": "2.44534763223814E11",
+          "examples": [
+            "0.0",
+            "10364661.7368517",
+            "30369292.9121425"
+          ]
+        },
+        {
+          "name": "gas_value_2000",
+          "dtype": "double",
+          "unit": "UNVERIFIED",
+          "null_count": 6709,
+          "null_pct": 43.23,
+          "min": "0.0",
+          "max": "2.15611296605943E11",
+          "examples": [
+            "0.0",
+            "53418906.9",
+            "150246185.04"
+          ]
+        },
+        {
+          "name": "gas_value_2014",
+          "dtype": "double",
+          "unit": "UNVERIFIED",
+          "null_count": 6709,
+          "null_pct": 43.23,
+          "min": "0.0",
+          "max": "2.96416701006415E11",
+          "examples": [
+            "0.0",
+            "73438898.6287945",
+            "206554476.548371"
+          ]
+        },
+        {
+          "name": "oil_gas_value_nom",
+          "dtype": "double",
+          "unit": "UNVERIFIED",
+          "null_count": 5287,
+          "null_pct": 34.06,
+          "min": "0.0",
+          "max": "5.50351386306337E11",
+          "examples": [
+            "0.0",
+            "10364661.7368517",
+            "30369292.9121425"
+          ]
+        },
+        {
+          "name": "oil_gas_value_2000",
+          "dtype": "double",
+          "unit": "UNVERIFIED",
+          "null_count": 5287,
+          "null_pct": 34.06,
+          "min": "0.0",
+          "max": "4.43215765311235E11",
+          "examples": [
+            "0.0",
+            "53418906.9",
+            "150246185.04"
+          ]
+        },
+        {
+          "name": "oil_gas_value_2014",
+          "dtype": "double",
+          "unit": "UNVERIFIED",
+          "null_count": 5287,
+          "null_pct": 34.06,
+          "min": "0.0",
+          "max": "6.09321297425787E11",
+          "examples": [
+            "0.0",
+            "73438898.6287945",
+            "206554476.548371"
+          ]
+        },
+        {
+          "name": "oil_gas_value_pop_nom",
+          "dtype": "double",
+          "unit": "UNVERIFIED",
+          "null_count": 5449,
+          "null_pct": 35.11,
+          "min": "0.0",
+          "max": "48037.6936598213",
+          "examples": [
+            "0.0",
+            "1.0139660639",
+            "2.9017733919"
+          ]
+        },
+        {
+          "name": "oil_gas_value_pop_2000",
+          "dtype": "double",
+          "unit": "UNVERIFIED",
+          "null_count": 5449,
+          "null_pct": 35.11,
+          "min": "0.0",
+          "max": "70179.970478047",
+          "examples": [
+            "0.0",
+            "5.2259263393",
+            "14.3559609126"
+          ]
+        },
+        {
+          "name": "oil_gas_value_pop_2014",
+          "dtype": "double",
+          "unit": "UNVERIFIED",
+          "null_count": 5449,
+          "null_pct": 35.11,
+          "min": "0.0",
+          "max": "96481.5649889137",
+          "examples": [
+            "0.0",
+            "7.1844651444",
+            "19.7361949048"
+          ]
+        },
+        {
+          "name": "oil_exports",
+          "dtype": "double",
+          "unit": "UNVERIFIED",
+          "null_count": 11011,
+          "null_pct": 70.94,
+          "min": "0.0",
+          "max": "7477.62125",
+          "examples": [
+            "0.0",
+            "3.66",
+            "8.99661"
+          ]
+        },
+        {
+          "name": "net_oil_exports",
+          "dtype": "double",
+          "unit": "UNVERIFIED",
+          "null_count": 11011,
+          "null_pct": 70.94,
+          "min": "-11448.42466",
+          "max": "7477.62125",
+          "examples": [
+            "0.0",
+            "-11.30901",
+            "-5.0"
+          ]
+        },
+        {
+          "name": "net_oil_exports_mt",
+          "dtype": "double",
+          "unit": "UNVERIFIED",
+          "null_count": 11011,
+          "null_pct": 70.94,
+          "min": "-5.70131548068E8",
+          "max": "3.7238553825E8",
+          "examples": [
+            "0.0",
+            "-563188.698",
+            "-249000.0"
+          ]
+        },
+        {
+          "name": "net_oil_exports_value",
+          "dtype": "double",
+          "unit": "UNVERIFIED",
+          "null_count": 11011,
+          "null_pct": 70.94,
+          "min": "-3.19845512540333E11",
+          "max": "2.32459119124019E11",
+          "examples": [
+            "0.0",
+            "-96532258.9794675",
+            "-36525805.5"
+          ]
+        },
+        {
+          "name": "net_oil_exports_value_pop",
+          "dtype": "double",
+          "unit": "UNVERIFIED",
+          "null_count": 11016,
+          "null_pct": 70.97,
+          "min": "-7760.6602722907",
+          "max": "24436.0949489372",
+          "examples": [
+            "0.0",
+            "-29.6924213289",
+            "-11.3416109483"
+          ]
+        },
+        {
+          "name": "gas_exports",
+          "dtype": "double",
+          "unit": "UNVERIFIED",
+          "null_count": 11503,
+          "null_pct": 74.11,
+          "min": "0.0",
+          "max": "8401.79165",
+          "examples": [
+            "0.0",
+            "1083.0",
+            "1158.0"
+          ]
+        },
+        {
+          "name": "net_gas_exports_bcf",
+          "dtype": "double",
+          "unit": "UNVERIFIED",
+          "null_count": 11505,
+          "null_pct": 74.13,
+          "min": "-4337.49425",
+          "max": "7010.38065",
+          "examples": [
+            "0.0",
+            "1083.0",
+            "1158.0"
+          ]
+        },
+        {
+          "name": "net_gas_exports_mboe",
+          "dtype": "double",
+          "unit": "UNVERIFIED",
+          "null_count": 11505,
+          "null_pct": 74.13,
+          "min": "-810.2710764014",
+          "max": "1309.5829868269",
+          "examples": [
+            "0.0",
+            "202.3111790276",
+            "216.3216484893"
+          ]
+        },
+        {
+          "name": "net_gas_exports_value",
+          "dtype": "double",
+          "unit": "UNVERIFIED",
+          "null_count": 11641,
+          "null_pct": 75.0,
+          "min": "-3.29094348590389E10",
+          "max": "6.28107464713419E10",
+          "examples": [
+            "0.0",
+            "3556075358.79707",
+            "4213344854.95441"
+          ]
+        },
+        {
+          "name": "net_gas_exports_value_pop",
+          "dtype": "double",
+          "unit": "UNVERIFIED",
+          "null_count": 11646,
+          "null_pct": 75.03,
+          "min": "-918.095672047",
+          "max": "11205.5173489458",
+          "examples": [
+            "0.0",
+            "140.3525552582",
+            "162.8898246634"
+          ]
+        },
+        {
+          "name": "net_oil_gas_exports_value_pop",
+          "dtype": "double",
+          "unit": "UNVERIFIED",
+          "null_count": 11646,
+          "null_pct": 75.03,
+          "min": "-7760.6602722907",
+          "max": "32331.4637215928",
+          "examples": [
+            "0.0",
+            "-29.6924213289",
+            "-11.3416109483"
+          ]
+        },
+        {
+          "name": "population",
+          "dtype": "double",
+          "unit": "UNVERIFIED",
+          "null_count": 2620,
+          "null_pct": 16.88,
+          "min": "25101.0",
+          "max": "1.36427E9",
+          "examples": [
+            "8774440.0",
+            "8953544.0",
+            "9141783.0"
+          ]
+        },
+        {
+          "name": "pop_maddison",
+          "dtype": "double",
+          "unit": "UNVERIFIED",
+          "null_count": 3717,
+          "null_pct": 23.95,
+          "min": "25101.0",
+          "max": "1.3314E9",
+          "examples": [
+            "8150368.0",
+            "8284473.0",
+            "8425333.0"
+          ]
+        },
+        {
+          "name": "sovereign",
+          "dtype": "bigint",
+          "unit": "UNVERIFIED",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": "0",
+          "max": "1",
+          "examples": [
+            "1",
+            "0"
+          ]
+        },
+        {
+          "name": "mult_nom_2000",
+          "dtype": "double",
+          "unit": "UNVERIFIED",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": "0.7273925385",
+          "max": "13.280064",
+          "examples": [
+            "12.599874",
+            "13.280064",
+            "12.853008"
+          ]
+        },
+        {
+          "name": "mult_nom_2014",
+          "dtype": "double",
+          "unit": "UNVERIFIED",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": "1.0",
+          "max": "18.25708032",
+          "examples": [
+            "17.32197312",
+            "18.25708032",
+            "17.66997504"
+          ]
+        },
+        {
+          "name": "mult_2000_2014",
+          "dtype": "double",
+          "unit": "UNVERIFIED",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": "1.3747735192",
+          "max": "1.3747735192",
+          "examples": [
+            "1.3747735192"
+          ]
+        }
+      ]
+    },
+    {
+      "table_path": "Data/processed/volve/daily.parquet",
+      "row_count": 15634,
+      "column_count": 31,
+      "notes": [
+        "Null oil/gas/water volumes belong to water injection rows (F-4, F-5)."
+      ],
+      "columns": [
+        {
+          "name": "dateprd",
+          "dtype": "date",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": "2007-09-01",
+          "max": "2016-12-01",
+          "examples": [
+            "2014-04-07",
+            "2014-04-08",
+            "2014-04-09"
+          ]
+        },
+        {
+          "name": "well_bore_code",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "NO 15/9-F-1 C"
+          ]
+        },
+        {
+          "name": "npd_well_bore_code",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "7405"
+          ]
+        },
+        {
+          "name": "npd_well_bore_name",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "15/9-F-1 C"
+          ]
+        },
+        {
+          "name": "npd_field_code",
+          "dtype": "bigint",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": "3420717",
+          "max": "3420717",
+          "examples": [
+            "3420717"
+          ]
+        },
+        {
+          "name": "npd_field_name",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "VOLVE"
+          ]
+        },
+        {
+          "name": "npd_facility_code",
+          "dtype": "bigint",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": "369304",
+          "max": "369304",
+          "examples": [
+            "369304"
+          ]
+        },
+        {
+          "name": "npd_facility_name",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "M\u00c6RSK INSPIRER"
+          ]
+        },
+        {
+          "name": "on_stream_hrs",
+          "dtype": "double",
+          "unit": "hrs (assumed same as monthly, UNVERIFIED)",
+          "null_count": 285,
+          "null_pct": 1.82,
+          "min": "0.0",
+          "max": "25.0",
+          "examples": [
+            "0.0",
+            "11.5",
+            "24.0"
+          ]
+        },
+        {
+          "name": "avg_downhole_pressure",
+          "dtype": "double",
+          "unit": "UNVERIFIED (bar assumed)",
+          "null_count": 6654,
+          "null_pct": 42.56,
+          "min": "0.0",
+          "max": "397.58855",
+          "examples": [
+            "0.0",
+            "310.37614",
+            "303.50078"
+          ]
+        },
+        {
+          "name": "avg_downhole_temperature",
+          "dtype": "double",
+          "unit": "UNVERIFIED (degC assumed)",
+          "null_count": 6654,
+          "null_pct": 42.56,
+          "min": "0.0",
+          "max": "108.50217791666667",
+          "examples": [
+            "0.0",
+            "96.87589",
+            "96.92339"
+          ]
+        },
+        {
+          "name": "avg_dp_tubing",
+          "dtype": "double",
+          "unit": "UNVERIFIED",
+          "null_count": 6654,
+          "null_pct": 42.56,
+          "min": "0.0",
+          "max": "345.90677",
+          "examples": [
+            "0.0",
+            "277.27826",
+            "281.44744"
+          ]
+        },
+        {
+          "name": "avg_annulus_press",
+          "dtype": "double",
+          "unit": "UNVERIFIED",
+          "null_count": 7744,
+          "null_pct": 49.53,
+          "min": "0.0",
+          "max": "30.019828125",
+          "examples": [
+            "0.0"
+          ]
+        },
+        {
+          "name": "avg_choke_size_p",
+          "dtype": "double",
+          "unit": "UNVERIFIED (see avg_choke_uom)",
+          "null_count": 6715,
+          "null_pct": 42.95,
+          "min": "0.0",
+          "max": "100.0",
+          "examples": [
+            "0.0",
+            "1.0030591666666666",
+            "0.9790077083333333"
+          ]
+        },
+        {
+          "name": "avg_choke_uom",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 6473,
+          "null_pct": 41.4,
+          "min": null,
+          "max": null,
+          "examples": [
+            "%"
+          ]
+        },
+        {
+          "name": "avg_whp_p",
+          "dtype": "double",
+          "unit": "UNVERIFIED",
+          "null_count": 6479,
+          "null_pct": 41.44,
+          "min": "0.0",
+          "max": "137.31103",
+          "examples": [
+            "0.0",
+            "33.09788",
+            "22.05334"
+          ]
+        },
+        {
+          "name": "avg_wht_p",
+          "dtype": "double",
+          "unit": "UNVERIFIED",
+          "null_count": 6488,
+          "null_pct": 41.5,
+          "min": "0.0",
+          "max": "93.50958395833334",
+          "examples": [
+            "0.0",
+            "10.47992",
+            "8.70429"
+          ]
+        },
+        {
+          "name": "dp_choke_size",
+          "dtype": "double",
+          "unit": "UNVERIFIED",
+          "null_count": 294,
+          "null_pct": 1.88,
+          "min": "0.0",
+          "max": "125.71857",
+          "examples": [
+            "0.0",
+            "33.07195",
+            "22.05334"
+          ]
+        },
+        {
+          "name": "bore_oil_vol",
+          "dtype": "double",
+          "unit": "Sm3 (assumed same as monthly, UNVERIFIED)",
+          "null_count": 6473,
+          "null_pct": 41.4,
+          "min": "0.0",
+          "max": "5901.84",
+          "examples": [
+            "0.0",
+            "631.47",
+            "1166.46"
+          ]
+        },
+        {
+          "name": "bore_gas_vol",
+          "dtype": "double",
+          "unit": "Sm3 (assumed same as monthly, UNVERIFIED)",
+          "null_count": 6473,
+          "null_pct": 41.4,
+          "min": "0.0",
+          "max": "851131.52",
+          "examples": [
+            "0.0",
+            "90439.09",
+            "165720.39"
+          ]
+        },
+        {
+          "name": "bore_wat_vol",
+          "dtype": "double",
+          "unit": "Sm3 (assumed same as monthly, UNVERIFIED)",
+          "null_count": 6473,
+          "null_pct": 41.4,
+          "min": "-457.84",
+          "max": "8019.74",
+          "examples": [
+            "0.0",
+            "93.31",
+            "100.42"
+          ]
+        },
+        {
+          "name": "bore_wi_vol",
+          "dtype": "double",
+          "unit": "Sm3 (assumed same as monthly, UNVERIFIED)",
+          "null_count": 9928,
+          "null_pct": 63.5,
+          "min": "0.0",
+          "max": "10013.6",
+          "examples": []
+        },
+        {
+          "name": "flow_kind",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "production"
+          ]
+        },
+        {
+          "name": "well_type",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "WI",
+            "OP"
+          ]
+        },
+        {
+          "name": "is_producer",
+          "dtype": "boolean",
+          "unit": "boolean flag",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "False",
+            "True"
+          ]
+        },
+        {
+          "name": "is_injector",
+          "dtype": "boolean",
+          "unit": "boolean flag",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "True",
+            "False"
+          ]
+        },
+        {
+          "name": "flag_zero_pressure_onstream",
+          "dtype": "boolean",
+          "unit": "boolean flag",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "False"
+          ]
+        },
+        {
+          "name": "flag_zero_temp_onstream",
+          "dtype": "boolean",
+          "unit": "boolean flag",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "False"
+          ]
+        },
+        {
+          "name": "flag_negative_volume",
+          "dtype": "boolean",
+          "unit": "boolean flag",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "False"
+          ]
+        },
+        {
+          "name": "flag_onstream_gt_24",
+          "dtype": "boolean",
+          "unit": "boolean flag",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "False",
+            "True"
+          ]
+        },
+        {
+          "name": "is_invalid",
+          "dtype": "boolean",
+          "unit": "boolean flag",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "False",
+            "True"
+          ]
+        }
+      ]
+    },
+    {
+      "table_path": "Data/processed/volve/monthly.parquet",
+      "row_count": 526,
+      "column_count": 9,
+      "notes": [
+        "Null oil/gas/water volumes belong to water injection rows (F-4, F-5)."
+      ],
+      "columns": [
+        {
+          "name": "wellbore_name",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "15/9-F-1 C",
+            "15/9-F-11",
+            "15/9-F-12"
+          ]
+        },
+        {
+          "name": "npd_code",
+          "dtype": "string",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": null,
+          "max": null,
+          "examples": [
+            "7405",
+            "7078",
+            "5599"
+          ]
+        },
+        {
+          "name": "year",
+          "dtype": "bigint",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": "2007",
+          "max": "2016",
+          "examples": [
+            "2014",
+            "2015",
+            "2016"
+          ]
+        },
+        {
+          "name": "month",
+          "dtype": "bigint",
+          "unit": "\u2014",
+          "null_count": 0,
+          "null_pct": 0.0,
+          "min": "1",
+          "max": "12",
+          "examples": [
+            "4",
+            "5",
+            "6"
+          ]
+        },
+        {
+          "name": "on_stream",
+          "dtype": "double",
+          "unit": "hrs",
+          "null_count": 11,
+          "null_pct": 2.09,
+          "min": "0.0",
+          "max": "745.0",
+          "examples": [
+            "227.5",
+            "733.83334",
+            "705.91666"
+          ]
+        },
+        {
+          "name": "oil",
+          "dtype": "double",
+          "unit": "Sm3",
+          "null_count": 215,
+          "null_pct": 40.87,
+          "min": "0.0",
+          "max": "166439.67",
+          "examples": [
+            "11142.47",
+            "24901.95",
+            "19617.76"
+          ]
+        },
+        {
+          "name": "gas",
+          "dtype": "double",
+          "unit": "Sm3",
+          "null_count": 215,
+          "null_pct": 40.87,
+          "min": "0.0",
+          "max": "2.410636174E7",
+          "examples": [
+            "1597936.65",
+            "3496229.65",
+            "2886661.69"
+          ]
+        },
+        {
+          "name": "water",
+          "dtype": "double",
+          "unit": "Sm3",
+          "null_count": 215,
+          "null_pct": 40.87,
+          "min": "0.0",
+          "max": "155365.68",
+          "examples": [
+            "0.0",
+            "783.48",
+            "2068.48"
+          ]
+        },
+        {
+          "name": "wi",
+          "dtype": "double",
+          "unit": "Sm3",
+          "null_count": 325,
+          "null_pct": 61.79,
+          "min": "0.0",
+          "max": "270199.399829583",
+          "examples": [
+            "0.0",
+            "29752.6868934256",
+            "221337.106474167"
+          ]
+        }
+      ]
+    }
+  ]
+}

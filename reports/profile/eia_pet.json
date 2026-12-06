@@ -1,0 +1,65 @@
+{
+  "source": "PET",
+  "files": [
+    "PET.txt"
+  ],
+  "total_json_lines": 195293,
+  "series_count": 181216,
+  "series_by_frequency": [
+    {
+      "f": "A",
+      "count": 94773
+    },
+    {
+      "f": "M",
+      "count": 84817
+    },
+    {
+      "f": "W",
+      "count": 1159
+    },
+    {
+      "f": "4",
+      "count": 436
+    },
+    {
+      "f": "D",
+      "count": 31
+    }
+  ],
+  "min_start": "1859",
+  "max_end": "20261103",
+  "distinct_units_count": 29,
+  "distinct_units": [
+    "Barrels per Calendar Day",
+    "Barrels per Stream Day",
+    "Billion Cubic Feet",
+    "Days",
+    "Degree",
+    "Dollars per Barrel",
+    "Dollars per Foot",
+    "Dollars per Gallon",
+    "Feet per Well",
+    "Million Barrels",
+    "Million Cubic Feet",
+    "Million Cubic Feet per Day",
+    "Million Gallons",
+    "Million Kilowatthours",
+    "Million Pounds",
+    "Number of Days",
+    "Number of Elements",
+    "Percent",
+    "Short Tons per Day",
+    "Thouand Barrels per Day",
+    "Thousand Barrels",
+    "Thousand Barrels  per Day",
+    "Thousand Barrels per Calendar Day",
+    "Thousand Barrels per Day",
+    "Thousand Dollars per Well",
+    "Thousand Feet",
+    "Thousand Gallons",
+    "Thousand Gallons per Day",
+    "Thousand Short Tons"
+  ],
+  "total_observations": 17290335
+}

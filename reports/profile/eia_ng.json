@@ -1,0 +1,52 @@
+{
+  "source": "NG",
+  "files": [
+    "NG.txt"
+  ],
+  "total_json_lines": 18192,
+  "series_count": 16094,
+  "series_by_frequency": [
+    {
+      "f": "A",
+      "count": 12911
+    },
+    {
+      "f": "M",
+      "count": 3165
+    },
+    {
+      "f": "W",
+      "count": 13
+    },
+    {
+      "f": "D",
+      "count": 5
+    }
+  ],
+  "min_start": "1900",
+  "max_end": "20261103",
+  "distinct_units_count": 20,
+  "distinct_units": [
+    "(Dollars per Thousand Cubic Feet)",
+    "BTU per Cubic Foot",
+    "Billion Cubic Feet",
+    "Cost",
+    "Count",
+    "Dollars per Foot",
+    "Dollars per Million Btu",
+    "Dollars per Thousand Cubic Feet",
+    "Feet per Well",
+    "Million Barrels",
+    "Million Cubic Feet",
+    "Million Cubic Feet per Day",
+    "Nominal Dollars per Thousand Cubic Feet",
+    "Number of Elements",
+    "Percent",
+    "Thousand Barrels",
+    "Thousand Cubic Feet",
+    "Thousand Dollars",
+    "Thousand Dollars per Well",
+    "Thousand Feet"
+  ],
+  "total_observations": 1071931
+}

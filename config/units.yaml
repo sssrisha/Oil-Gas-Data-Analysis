@@ -1,0 +1,36 @@
+volve_daily:
+  on_stream_hrs: "hrs (assumed same as monthly, UNVERIFIED)"
+  avg_downhole_pressure: "UNVERIFIED (bar assumed)"
+  avg_downhole_temperature: "UNVERIFIED (degC assumed)"
+  avg_dp_tubing: "UNVERIFIED"
+  avg_annulus_press: "UNVERIFIED"
+  avg_choke_size_p: "UNVERIFIED (see avg_choke_uom)"
+  avg_whp_p: "UNVERIFIED"
+  avg_wht_p: "UNVERIFIED"
+  dp_choke_size: "UNVERIFIED"
+  bore_oil_vol: "Sm3 (assumed same as monthly, UNVERIFIED)"
+  bore_gas_vol: "Sm3 (assumed same as monthly, UNVERIFIED)"
+  bore_wat_vol: "Sm3 (assumed same as monthly, UNVERIFIED)"
+  bore_wi_vol: "Sm3 (assumed same as monthly, UNVERIFIED)"
+
+volve_monthly:
+  on_stream: "hrs"
+  oil: "Sm3"
+  gas: "Sm3"
+  water: "Sm3"
+  wi: "Sm3"
+
+goget:
+  latitude: "decimal degrees (-90..90)"
+  longitude: "decimal degrees (-180..180)"
+  quantity_original: "see units_original column"
+  quantity_converted: "see units_converted column"
+  quantity: "see units column"
+  oil_million_bbl_per_y: "million bbl/y"
+  gas_million_m3_per_y: "million m3/y"
+
+kaggle:
+  _default_numeric: "UNVERIFIED"
+
+eia:
+  value: "see units column per series"

@@ -1,0 +1,349 @@
+processed:
+  Data/processed/eia/intl:
+    row_count: 5171358
+    columns:
+      series_id: string
+      name: string
+      units: string
+      geography: string
+      period_raw: string
+      period_date: date
+      value: double
+      frequency: string
+  Data/processed/eia/ng:
+    row_count: 1071931
+    columns:
+      series_id: string
+      name: string
+      units: string
+      period_raw: string
+      period_date: date
+      value: double
+      frequency: string
+  Data/processed/eia/pet:
+    row_count: 17290335
+    columns:
+      series_id: string
+      name: string
+      units: string
+      period_raw: string
+      period_date: date
+      value: double
+      frequency: string
+  Data/processed/eia/seds:
+    row_count: 2554364
+    columns:
+      series_id: string
+      name: string
+      units: string
+      period_raw: string
+      period_date: date
+      value: double
+      frequency: string
+  Data/processed/eia_curated/crude_oil_production_intl.parquet:
+    row_count: 19664
+    columns:
+      series_id: string
+      name: string
+      units: string
+      geography: string
+      frequency: string
+      period_raw: string
+      period_date: date
+      value: double
+  Data/processed/eia_curated/crude_oil_production_us.parquet:
+    row_count: 104909
+    columns:
+      series_id: string
+      name: string
+      units: string
+      frequency: string
+      period_raw: string
+      period_date: date
+      value: double
+  Data/processed/eia_curated/natural_gas_production.parquet:
+    row_count: 103621
+    columns:
+      source: string
+      series_id: string
+      name: string
+      units: string
+      geography: string
+      frequency: string
+      period_raw: string
+      period_date: date
+      value: double
+  Data/processed/eia_curated/oil_gas_prices.parquet:
+    row_count: 193633
+    columns:
+      source: string
+      series_id: string
+      name: string
+      units: string
+      frequency: string
+      period_raw: string
+      period_date: date
+      value: double
+  Data/processed/goget/field_main.parquet:
+    row_count: 7673
+    columns:
+      unit_id: string
+      unit_name: string
+      unit_name_local_script: string
+      fuel_type: string
+      country_area: string
+      subnational_unit: string
+      production_type: string
+      status: string
+      status_detail: string
+      status_year: double
+      discovery_year: double
+      fid_year: double
+      production_start_year: double
+      operator: string
+      owners: string
+      parents: string
+      government_unit_id: string
+      wiki_url_project: string
+      wiki_url_field: string
+      name_other: string
+      latitude: double
+      longitude: double
+      location_accuracy: string
+      onshore_offshore: string
+      field_outline_wkt: string
+      basin: string
+      blocks: string
+  Data/processed/goget/field_production.parquet:
+    row_count: 11834
+    columns:
+      unit_id: string
+      unit_name: string
+      country_area: string
+      fuel_description: string
+      quantity_original: double
+      units_original: string
+      quantity_converted: double
+      units_converted: string
+      data_year: double
+  Data/processed/goget/field_reserves.parquet:
+    row_count: 7060
+    columns:
+      unit_id: string
+      unit_name: string
+      country_area: string
+      fuel_description: string
+      reserves_classification: string
+      quantity: double
+      units: string
+      quantity_converted: double
+      units_converted: string
+      data_year: double
+  Data/processed/goget/gog_fields_map.parquet:
+    row_count: 7673
+    columns:
+      unit_id: string
+      unit_name: string
+      country_area: string
+      fuel_type: string
+      status: string
+      latitude: double
+      longitude: double
+      location_accuracy: string
+      onshore_offshore: string
+      has_valid_coords: boolean
+      oil_million_bbl_per_y: double
+      oil_data_year: bigint
+      gas_million_m3_per_y: double
+      gas_data_year: bigint
+  Data/processed/goget/project_main.parquet:
+    row_count: 359
+    columns:
+      project_id: string
+      project_name: string
+      project_local_script: string
+      fuel_type: string
+      country_area: string
+      subnational_unit: string
+      production_type: string
+      status: string
+      status_detail: string
+      status_year: double
+      discovery_year: double
+      fid_year: double
+      production_start_year: double
+      operator: string
+      owners: string
+      parents: string
+      government_unit_id: string
+      units_list_of_i_ds: string
+      wiki_url_project: string
+      name_other: string
+      latitude: double
+      longitude: double
+      location_accuracy: string
+      project_location_type: string
+      onshore_offshore: string
+      project_outline_wkt: string
+      basin: string
+      blocks: string
+  Data/processed/goget/project_production.parquet:
+    row_count: 331
+    columns:
+      project_id: string
+      project_name: string
+      country_area: string
+      fuel_description: string
+      quantity_converted: double
+      units_converted: string
+      data_source_type: string
+  Data/processed/goget/project_reserves.parquet:
+    row_count: 431
+    columns:
+      project_id: string
+      project_name: string
+      country_area: string
+      fuel_description: string
+      reserves_classification: string
+      quantity_converted: double
+      units_converted: string
+      data_source_type: string
+  Data/processed/kaggle/oil_gas_1932_2014.parquet:
+    row_count: 15521
+    columns:
+      cty_name: string
+      iso3numeric: string
+      id: string
+      year: bigint
+      eiacty: string
+      oil_prod32_14: double
+      oil_price_2000: double
+      oil_price_nom: double
+      oil_value_nom: double
+      oil_value_2000: double
+      oil_value_2014: double
+      gas_prod55_14: double
+      gas_price_2000_mboe: double
+      gas_price_2000: double
+      gas_price_nom: double
+      gas_value_nom: double
+      gas_value_2000: double
+      gas_value_2014: double
+      oil_gas_value_nom: double
+      oil_gas_value_2000: double
+      oil_gas_value_2014: double
+      oil_gas_value_pop_nom: double
+      oil_gas_value_pop_2000: double
+      oil_gas_value_pop_2014: double
+      oil_exports: double
+      net_oil_exports: double
+      net_oil_exports_mt: double
+      net_oil_exports_value: double
+      net_oil_exports_value_pop: double
+      gas_exports: double
+      net_gas_exports_bcf: double
+      net_gas_exports_mboe: double
+      net_gas_exports_value: double
+      net_gas_exports_value_pop: double
+      net_oil_gas_exports_value_pop: double
+      population: double
+      pop_maddison: double
+      sovereign: bigint
+      mult_nom_2000: double
+      mult_nom_2014: double
+      mult_2000_2014: double
+  Data/processed/volve/daily.parquet:
+    row_count: 15634
+    columns:
+      dateprd: date
+      well_bore_code: string
+      npd_well_bore_code: string
+      npd_well_bore_name: string
+      npd_field_code: bigint
+      npd_field_name: string
+      npd_facility_code: bigint
+      npd_facility_name: string
+      on_stream_hrs: double
+      avg_downhole_pressure: double
+      avg_downhole_temperature: double
+      avg_dp_tubing: double
+      avg_annulus_press: double
+      avg_choke_size_p: double
+      avg_choke_uom: string
+      avg_whp_p: double
+      avg_wht_p: double
+      dp_choke_size: double
+      bore_oil_vol: double
+      bore_gas_vol: double
+      bore_wat_vol: double
+      bore_wi_vol: double
+      flow_kind: string
+      well_type: string
+      is_producer: boolean
+      is_injector: boolean
+      flag_zero_pressure_onstream: boolean
+      flag_zero_temp_onstream: boolean
+      flag_negative_volume: boolean
+      flag_onstream_gt_24: boolean
+      is_invalid: boolean
+  Data/processed/volve/monthly.parquet:
+    row_count: 526
+    columns:
+      wellbore_name: string
+      npd_code: string
+      year: bigint
+      month: bigint
+      on_stream: double
+      oil: double
+      gas: double
+      water: double
+      wi: double
+analytics:
+  Data/analytics/production_by_year.parquet:
+    columns:
+      source: string
+      year: int
+      commodity: string
+      total_volume: double
+      units: string
+      record_count: bigint
+  Data/analytics/well_production_summary.parquet:
+    columns:
+      npd_well_bore_code: string
+      npd_well_bore_name: string
+      well_type: string
+      first_date: date
+      last_date: date
+      active_days: bigint
+      total_on_stream_hrs: double
+      total_oil_vol: double
+      total_gas_vol: double
+      total_wat_vol: double
+      total_wi_vol: double
+  Data/analytics/country_production_summary.parquet:
+    columns:
+      country_name: string
+      geography: string
+      source: string
+      commodity: string
+      latest_year: int
+      latest_value: double
+      units: string
+  Data/analytics/anomaly_flags.parquet:
+    columns:
+      npd_well_bore_code: string
+      npd_well_bore_name: string
+      dateprd: date
+      anomaly_type: string
+      severity: string
+      metric_name: string
+      metric_value: double
+      is_invalid: boolean
+  Data/analytics/anomaly_summary.parquet:
+    columns:
+      npd_well_bore_code: string
+      npd_well_bore_name: string
+      anomaly_type: string
+      event_count: bigint
+      first_date: date
+      last_date: date

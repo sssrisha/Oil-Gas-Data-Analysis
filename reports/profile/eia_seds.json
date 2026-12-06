@@ -1,0 +1,51 @@
+{
+  "source": "SEDS",
+  "files": [
+    "SEDS.txt"
+  ],
+  "total_json_lines": 49640,
+  "series_count": 48046,
+  "series_by_frequency": [
+    {
+      "f": "A",
+      "count": 48046
+    }
+  ],
+  "min_start": "1960",
+  "max_end": "2024",
+  "distinct_units_count": 31,
+  "distinct_units": [
+    "Billion Btu",
+    "Days",
+    "Dollars",
+    "Dollars per million Btu",
+    "Kilowatthours",
+    "Metric tons CO2",
+    "Metric tons CO2 per billion Btu",
+    "Metric tons CO2 per million chained (2017) dollars",
+    "Million Btu",
+    "Million Btu per barrel",
+    "Million Btu per short ton",
+    "Million Kilowatthours",
+    "Million chained (2017) dollars",
+    "Million cubic feet",
+    "Million dollars",
+    "Million kilowatthours",
+    "Million metric tons CO2",
+    "Million metric tons CO2  ",
+    "Number",
+    "Percent",
+    "Thousand",
+    "Thousand Btu per chained (2017) dollar",
+    "Thousand Btu per cubic feet",
+    "Thousand Btu per cubic foot",
+    "Thousand Btu per kilowatthour",
+    "Thousand barrels",
+    "Thousand cubic feet",
+    "Thousand kilowatts",
+    "Thousand short tons",
+    "Thousands of registered vehicles",
+    "barrels"
+  ],
+  "total_observations": 2554364
+}

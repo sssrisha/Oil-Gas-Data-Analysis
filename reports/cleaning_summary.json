@@ -1,0 +1,76 @@
+{
+  "volve": {
+    "daily_before": 15634,
+    "daily_after": 15634,
+    "daily_parquet": "C:\\Users\\Shrisha S S\\Downloads\\BDA PORJECT\\Data\\processed\\volve\\daily.parquet",
+    "quarantine_count": 24,
+    "quarantine_parquet": "C:\\Users\\Shrisha S S\\Downloads\\BDA PORJECT\\Data\\quarantine\\volve_invalid.parquet",
+    "daily_flags": {
+      "is_producer": 9143,
+      "is_injector": 6491,
+      "flag_zero_pressure_onstream": 1924,
+      "flag_zero_temp_onstream": 1924,
+      "flag_negative_volume": 4,
+      "flag_onstream_gt_24": 20,
+      "is_invalid": 24
+    },
+    "monthly_before": 527,
+    "monthly_after": 526,
+    "monthly_parquet": "C:\\Users\\Shrisha S S\\Downloads\\BDA PORJECT\\Data\\processed\\volve\\monthly.parquet",
+    "units_json": "C:\\Users\\Shrisha S S\\Downloads\\BDA PORJECT\\reports\\units_volve.json"
+  },
+  "goget": {
+    "field_main_rows": 7673,
+    "field_main_parquet": "C:\\Users\\Shrisha S S\\Downloads\\BDA PORJECT\\Data\\processed\\goget\\field_main.parquet",
+    "field_production_rows": 11834,
+    "field_production_parquet": "C:\\Users\\Shrisha S S\\Downloads\\BDA PORJECT\\Data\\processed\\goget\\field_production.parquet",
+    "field_reserves_rows": 7060,
+    "field_reserves_parquet": "C:\\Users\\Shrisha S S\\Downloads\\BDA PORJECT\\Data\\processed\\goget\\field_reserves.parquet",
+    "gog_fields_map_rows": 7673,
+    "gog_fields_map_valid_coords": 7055,
+    "gog_fields_map_with_oil": 5142,
+    "gog_fields_map_with_gas": 4573,
+    "gog_fields_map_parquet": "C:\\Users\\Shrisha S S\\Downloads\\BDA PORJECT\\Data\\processed\\goget\\gog_fields_map.parquet"
+  },
+  "kaggle": {
+    "before_rows": 15521,
+    "after_rows": 15521,
+    "columns": 41,
+    "units_status": "UNVERIFIED",
+    "parquet": "C:\\Users\\Shrisha S S\\Downloads\\BDA PORJECT\\Data\\processed\\kaggle\\oil_gas_1932_2014.parquet"
+  },
+  "eia": {
+    "PET": {
+      "parquet": "C:\\Users\\Shrisha S S\\Downloads\\BDA PORJECT\\Data\\processed\\eia\\pet",
+      "series_count": 181216
+    },
+    "NG": {
+      "parquet": "C:\\Users\\Shrisha S S\\Downloads\\BDA PORJECT\\Data\\processed\\eia\\ng",
+      "series_count": 16094
+    },
+    "SEDS": {
+      "parquet": "C:\\Users\\Shrisha S S\\Downloads\\BDA PORJECT\\Data\\processed\\eia\\seds",
+      "series_count": 48046
+    },
+    "INTL": {
+      "parquet": "C:\\Users\\Shrisha S S\\Downloads\\BDA PORJECT\\Data\\processed\\eia\\intl",
+      "series_count": 104434
+    },
+    "candidates_csv": "C:\\Users\\Shrisha S S\\Downloads\\BDA PORJECT\\Data\\processed\\eia_curated_candidates.csv",
+    "candidates_count": 4611
+  },
+  "spark_verified_counts": {
+    "volve_daily": 15634,
+    "volve_daily_quarantine": 24,
+    "volve_monthly": 526,
+    "goget_field_main": 7673,
+    "goget_field_production": 11834,
+    "goget_field_reserves": 7060,
+    "goget_fields_map": 7673,
+    "kaggle_oil_gas_1932_2014": 15521,
+    "eia_pet": 17290335,
+    "eia_ng": 1071931,
+    "eia_seds": 2554364,
+    "eia_intl": 5171358
+  }
+}

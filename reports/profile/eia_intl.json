@@ -1,0 +1,911 @@
+{
+  "source": "INTL",
+  "files": [
+    "INTL.txt"
+  ],
+  "total_json_lines": 105082,
+  "series_count": 104434,
+  "series_by_frequency": [
+    {
+      "f": "A",
+      "count": 100459
+    },
+    {
+      "f": "M",
+      "count": 2186
+    },
+    {
+      "f": "Q",
+      "count": 1789
+    }
+  ],
+  "min_start": "1949",
+  "max_end": "2026Q2",
+  "distinct_units_count": 17,
+  "distinct_units": [
+    "1000 metric tons",
+    "billion cubic feet",
+    "billion cubic meters",
+    "billion dollars at purchasing power parities",
+    "billion kilowatthours",
+    "million Btu per person",
+    "million kilowatts",
+    "million metric tonnes carbon dioxide",
+    "million metric tons of oil equivalent",
+    "million short tons",
+    "millions barrels",
+    "people in thousands",
+    "quadrillion Btu",
+    "terajoules",
+    "thousand Btu per USD at purchasing power parities",
+    "thousand barrels per day",
+    "thousand short tons"
+  ],
+  "total_observations": 5171358,
+  "intl_code_a": [
+    {
+      "code_a": "7",
+      "count": 5565,
+      "examples": [
+        "Coal reserves, Grenada, Annual",
+        "Coal consumption, Netherlands, Annual",
+        "Coal reserves, Ukraine, Annual"
+      ]
+    },
+    {
+      "code_a": "21",
+      "count": 5300,
+      "examples": [
+        "Metallurgical coke imports, Cameroon, Annual",
+        "Metallurgical coke imports, Finland, Annual",
+        "Metallurgical coke production, Zimbabwe, Annual"
+      ]
+    },
+    {
+      "code_a": "12",
+      "count": 5300,
+      "examples": [
+        "Bituminous imports, Saint Lucia, Annual",
+        "Bituminous production, Senegal, Annual",
+        "Bituminous imports, Cook Islands, Annual"
+      ]
+    },
+    {
+      "code_a": "119",
+      "count": 5300,
+      "examples": [
+        "Subbituminous imports, Russia, Annual",
+        "Subbituminous imports, Croatia, Annual",
+        "Subbituminous imports, Mexico, Annual"
+      ]
+    },
+    {
+      "code_a": "14",
+      "count": 5300,
+      "examples": [
+        "Lignite consumption, Former Yugoslavia, Annual",
+        "Lignite exports, Austria, Annual",
+        "Lignite consumption, Cayman Islands, Annual"
+      ]
+    },
+    {
+      "code_a": "11",
+      "count": 5300,
+      "examples": [
+        "Anthracite consumption, Comoros, Annual",
+        "Anthracite production, Aruba, Annual",
+        "Anthracite exports, Lesotho, Annual"
+      ]
+    },
+    {
+      "code_a": "130",
+      "count": 5300,
+      "examples": [
+        "Metallurgical coal production, Falkland Islands, Annual",
+        "Metallurgical coal consumption, Cyprus, Annual",
+        "Metallurgical coal imports, Nauru, Annual"
+      ]
+    },
+    {
+      "code_a": "26",
+      "count": 5280,
+      "examples": [
+        "Dry natural gas imports, Reunion, Annual",
+        "Dry natural gas consumption, Cote d'Ivoire, Annual",
+        "Dry natural gas production, Solomon Islands, Annual"
+      ]
+    },
+    {
+      "code_a": "2",
+      "count": 4205,
+      "examples": [
+        "Electricity net consumption, Russia, Annual",
+        "Electricity exports, Kuwait, Annual",
+        "Electricity exports, Gambia, The, Annual"
+      ]
+    },
+    {
+      "code_a": "80",
+      "count": 2640,
+      "examples": [
+        "Ethanol production, Malta, Annual",
+        "Ethanol production, South Africa, Annual",
+        "Ethanol production, Northern Mariana Islands, Annual"
+      ]
+    },
+    {
+      "code_a": "81",
+      "count": 2640,
+      "examples": [
+        "Biodiesel production, Tonga, Annual",
+        "Biodiesel production, Maldives, Annual",
+        "Biodiesel consumption, Bangladesh, Annual"
+      ]
+    },
+    {
+      "code_a": "79",
+      "count": 2610,
+      "examples": [
+        "Biofuels consumption, Malta, Annual",
+        "Biofuels consumption, Africa, Annual",
+        "Biofuels consumption, Tunisia, Annual"
+      ]
+    },
+    {
+      "code_a": "57",
+      "count": 2256,
+      "examples": [
+        "Crude oil including lease condensate production, Ethiopia, Monthly",
+        "Crude oil including lease condensate production, Malaysia, Quarterly",
+        "Crude oil including lease condensate production, India, Monthly"
+      ]
+    },
+    {
+      "code_a": "54",
+      "count": 2098,
+      "examples": [
+        "Refined petroleum products consumption, Netherlands Antilles, Monthly",
+        "Bunker fuel consumption, United States, Annual",
+        "Refined petroleum products consumption, Egypt, Monthly"
+      ]
+    },
+    {
+      "code_a": "66",
+      "count": 1859,
+      "examples": [
+        "Residual fuel oil production, Hawaiian Trade Zone, Annual",
+        "Bunker residual fuel oil consumption, Canada, Annual",
+        "Residual fuel oil production, North Korea, Annual"
+      ]
+    },
+    {
+      "code_a": "65",
+      "count": 1818,
+      "examples": [
+        "Distillate fuel oil production, Zimbabwe, Annual",
+        "Bunker distillate fuel oil consumption, Hong Kong, Annual",
+        "Bunker distillate fuel oil consumption, Qatar, Annual"
+      ]
+    },
+    {
+      "code_a": "5",
+      "count": 1720,
+      "examples": [
+        "Petroleum and other liquids consumption, Macau, Annual",
+        "Petroleum and other liquids CO2 emissions, Nepal, Annual",
+        "Petroleum and other liquids CO2 emissions, Saudi Arabia, Annual"
+      ]
+    },
+    {
+      "code_a": "44",
+      "count": 1590,
+      "examples": [
+        "Total energy production, Djibouti, Annual",
+        "Total energy consumption, Faroe Islands, Annual",
+        "Total energy consumption, Micronesia, Annual"
+      ]
+    },
+    {
+      "code_a": "62",
+      "count": 1573,
+      "examples": [
+        "Motor gasoline consumption, Vanuatu, Annual",
+        "Motor gasoline production, Former Serbia and Montenegro, Annual",
+        "Motor gasoline consumption, Western Sahara, Annual"
+      ]
+    },
+    {
+      "code_a": "64",
+      "count": 1573,
+      "examples": [
+        "Kerosene production, Tunisia, Annual",
+        "Kerosene consumption, Saint Pierre and Miquelon, Annual",
+        "Kerosene consumption, Czechia, Annual"
+      ]
+    },
+    {
+      "code_a": "68",
+      "count": 1573,
+      "examples": [
+        "Other refined products consumption, Bolivia, Annual",
+        "Other refined products production, Singapore, Annual",
+        "Other refined products consumption, Syria, Annual"
+      ]
+    },
+    {
+      "code_a": "63",
+      "count": 1573,
+      "examples": [
+        "Jet fuel consumption, Western Sahara, Annual",
+        "Jet fuel consumption, Eastern Europe and Eurasia, Annual",
+        "Jet fuel consumption, Togo, Annual"
+      ]
+    },
+    {
+      "code_a": "67",
+      "count": 1573,
+      "examples": [
+        "Liquefied petroleum gases (LPG) production, Turks and Caicos Islands, Annual",
+        "Liquefied petroleum gases (LPG) production, Serbia, Annual",
+        "Liquefied petroleum gases (LPG) consumption, Turkmenistan, Annual"
+      ]
+    },
+    {
+      "code_a": "35",
+      "count": 1320,
+      "examples": [
+        "Geothermal electricity net generation, Saint Lucia, Annual",
+        "Geothermal electricity installed capacity, Tajikistan, Annual",
+        "Geothermal electricity net generation, Benin, Annual"
+      ]
+    },
+    {
+      "code_a": "27",
+      "count": 1320,
+      "examples": [
+        "Nuclear electricity installed capacity, Israel, Annual",
+        "Nuclear electricity installed capacity, Mauritania, Annual",
+        "Nuclear electricity net generation, Sierra Leone, Annual"
+      ]
+    },
+    {
+      "code_a": "33",
+      "count": 1320,
+      "examples": [
+        "Hydroelectricity installed capacity, Papua New Guinea, Annual",
+        "Hydroelectricity installed capacity, Dominica, Annual",
+        "Hydroelectricity installed capacity, Former Serbia and Montenegro, Annual"
+      ]
+    },
+    {
+      "code_a": "38",
+      "count": 1320,
+      "examples": [
+        "Biomass and waste electricity installed capacity, Switzerland, Annual",
+        "Biomass and waste electricity net generation, Bahrain, Annual",
+        "Biomass and waste electricity net generation, Niger, Annual"
+      ]
+    },
+    {
+      "code_a": "37",
+      "count": 1320,
+      "examples": [
+        "Wind electricity installed capacity, Mali, Annual",
+        "Wind electricity net generation, Kazakhstan, Annual",
+        "Wind electricity net generation, Antigua and Barbuda, Annual"
+      ]
+    },
+    {
+      "code_a": "117",
+      "count": 1320,
+      "examples": [
+        "Tide and wave electricity net generation, Burkina Faso, Annual",
+        "Tide and wave electricity installed capacity, Ukraine, Annual",
+        "Tide and wave electricity net generation, Germany, Annual"
+      ]
+    },
+    {
+      "code_a": "116",
+      "count": 1320,
+      "examples": [
+        "Solar electricity net generation, Central African Republic, Annual",
+        "Solar electricity installed capacity, Sudan, Annual",
+        "Solar electricity installed capacity, Guyana, Annual"
+      ]
+    },
+    {
+      "code_a": "29",
+      "count": 1316,
+      "examples": [
+        "Renewable electricity installed capacity, Laos, Annual",
+        "Renewable electricity net generation, British Virgin Islands, Annual",
+        "Renewable electricity net generation, Northern Mariana Islands, Annual"
+      ]
+    },
+    {
+      "code_a": "34",
+      "count": 1308,
+      "examples": [
+        "Non-hydro renewable electricity installed capacity, Japan, Annual",
+        "Non-hydro renewable electricity installed capacity, Northern Mariana Islands, Annual",
+        "Non-hydro renewable electricity installed capacity, Europe, Annual"
+      ]
+    },
+    {
+      "code_a": "36",
+      "count": 1306,
+      "examples": [
+        "Solar, tide, wave, fuel cell electricity installed capacity, Colombia, Annual",
+        "Solar, tide, wave, fuel cell electricity net generation, Tajikistan, Annual",
+        "Solar, tide, wave, fuel cell electricity net generation, Latvia, Annual"
+      ]
+    },
+    {
+      "code_a": "58",
+      "count": 1256,
+      "examples": [
+        "Natural gas plant liquids production, Hawaiian Trade Zone, Quarterly",
+        "Natural gas plant liquids production, Niue, Quarterly",
+        "Natural gas plant liquids production, Non-OECD, Monthly"
+      ]
+    },
+    {
+      "code_a": "13",
+      "count": 986,
+      "examples": [
+        "LPG and ethane consumption, Lebanon, Annual",
+        "LPG and ethane production, OPEC - South America, Annual",
+        "LPG and ethane consumption, Honduras, Annual"
+      ]
+    },
+    {
+      "code_a": "56",
+      "count": 783,
+      "examples": [
+        "Refinery processing gain, Ukraine, Annual",
+        "Refinery processing gain, Norway, Annual",
+        "Refinery processing gain, Turkmenistan, Quarterly"
+      ]
+    },
+    {
+      "code_a": "55",
+      "count": 783,
+      "examples": [
+        "Crude oil, NGPL, and other liquids production, Samoa, Annual",
+        "Crude oil, NGPL, and other liquids production, Central African Republic, Annual",
+        "Crude oil, NGPL, and other liquids production, Mali, Annual"
+      ]
+    },
+    {
+      "code_a": "59",
+      "count": 783,
+      "examples": [
+        "Other liquids production, Palestinian Territories, Quarterly",
+        "Other liquids production, Wake Island, Monthly",
+        "Other liquids production, Sudan, Monthly"
+      ]
+    },
+    {
+      "code_a": "53",
+      "count": 783,
+      "examples": [
+        "Petroleum and other liquids production, Burma, Monthly",
+        "Petroleum and other liquids production, Burma, Annual",
+        "Petroleum and other liquids production, American Samoa, Monthly"
+      ]
+    },
+    {
+      "code_a": "8499",
+      "count": 739,
+      "examples": [
+        "Ethane imports, Australia, Annual",
+        "Ethane imports, Singapore, Annual",
+        "Ethane imports, Malaysia, Annual"
+      ]
+    },
+    {
+      "code_a": "6899",
+      "count": 739,
+      "examples": [
+        "LPG imports, Laos, Annual",
+        "LPG exports, The Bahamas, Annual",
+        "LPG imports, Ecuador, Annual"
+      ]
+    },
+    {
+      "code_a": "47",
+      "count": 530,
+      "examples": [
+        "Energy consumption per GDP, Lebanon, Annual",
+        "Energy consumption per capita, Tuvalu, Annual",
+        "Energy consumption per GDP, Solomon Islands, Annual"
+      ]
+    },
+    {
+      "code_a": "4413",
+      "count": 530,
+      "examples": [
+        "Total energy consumption from natural gas, Central & South America, Annual",
+        "Total energy production from natural gas, Montserrat, Annual",
+        "Total energy production from natural gas, Wake Island, Annual"
+      ]
+    },
+    {
+      "code_a": "4418",
+      "count": 530,
+      "examples": [
+        "Total energy production from renewables and other, Mongolia, Annual",
+        "Total energy consumption from renewables and other, The Bahamas, Annual",
+        "Total energy production from renewables and other, OPEC - Africa, Annual"
+      ]
+    },
+    {
+      "code_a": "4417",
+      "count": 530,
+      "examples": [
+        "Total energy production from nuclear, Serbia, Annual",
+        "Total energy production from nuclear, Sri Lanka, Annual",
+        "Total energy production from nuclear, Non-OPEC, Annual"
+      ]
+    },
+    {
+      "code_a": "4411",
+      "count": 530,
+      "examples": [
+        "Total energy production from coal, Sao Tome and Principe, Annual",
+        "Total energy production from coal, Botswana, Annual",
+        "Total energy consumption from coal, Malta, Annual"
+      ]
+    },
+    {
+      "code_a": "4419",
+      "count": 530,
+      "examples": [
+        "Total energy consumption from nuclear, renewables, and other, Lesotho, Annual",
+        "Total energy production from nuclear, renewables, and other, Africa, Annual",
+        "Total energy consumption from nuclear, renewables, and other, India, Annual"
+      ]
+    },
+    {
+      "code_a": "4415",
+      "count": 530,
+      "examples": [
+        "Total energy production from petroleum and other liquids, OECD - North America, Annual",
+        "Total energy production from petroleum and other liquids, Mozambique, Annual",
+        "Total energy production from petroleum and other liquids, Argentina, Annual"
+      ]
+    },
+    {
+      "code_a": "82",
+      "count": 528,
+      "examples": [
+        "Hydroelectric pumped storage electricity installed capacity, Uruguay, Annual",
+        "Hydroelectric pumped storage electricity net generation, Australia and New Zealand, Annual",
+        "Hydroelectric pumped storage electricity installed capacity, Panama, Annual"
+      ]
+    },
+    {
+      "code_a": "43",
+      "count": 528,
+      "examples": [
+        "Vented and flared natural gas production, Uruguay, Annual",
+        "Vented and flared natural gas production, Gibraltar, Annual",
+        "Vented and flared natural gas production, Sudan, Annual"
+      ]
+    },
+    {
+      "code_a": "3",
+      "count": 528,
+      "examples": [
+        "Gross natural gas production, British Virgin Islands, Annual",
+        "Gross natural gas production, Kazakhstan, Annual",
+        "Gross natural gas production, Philippines, Annual"
+      ]
+    },
+    {
+      "code_a": "48",
+      "count": 528,
+      "examples": [
+        "Reinjected natural gas production, Finland, Annual",
+        "Reinjected natural gas production, OPEC - Africa, Annual",
+        "Reinjected natural gas production, Cote d'Ivoire, Annual"
+      ]
+    },
+    {
+      "code_a": "28",
+      "count": 526,
+      "examples": [
+        "Fossil fuels electricity installed capacity, Vanuatu, Annual",
+        "Fossil fuels electricity installed capacity, Lebanon, Annual",
+        "Fossil fuels electricity installed capacity, South Africa, Annual"
+      ]
+    },
+    {
+      "code_a": "4702",
+      "count": 265,
+      "examples": [
+        "Population, Argentina, Annual",
+        "Population, North America, Annual",
+        "Population, Netherlands, Annual"
+      ]
+    },
+    {
+      "code_a": "4701",
+      "count": 265,
+      "examples": [
+        "GDP at purchasing power parities, Northern Mariana Islands, Annual",
+        "GDP at purchasing power parities, Malta, Annual",
+        "GDP at purchasing power parities, Iran, Annual"
+      ]
+    },
+    {
+      "code_a": "1",
+      "count": 265,
+      "examples": [
+        "Coal and coke CO2 emissions, Liberia, Annual",
+        "Coal and coke CO2 emissions, Somalia, Annual",
+        "Coal and coke CO2 emissions, Portugal, Annual"
+      ]
+    },
+    {
+      "code_a": "4008",
+      "count": 265,
+      "examples": [
+        "CO2 emissions, Indonesia, Annual",
+        "CO2 emissions, Burkina Faso, Annual",
+        "CO2 emissions, OPEC - South America, Annual"
+      ]
+    },
+    {
+      "code_a": "4002",
+      "count": 265,
+      "examples": [
+        "Coal and coke CO2 emissions, Liberia, Annual",
+        "Coal and coke CO2 emissions, Somalia, Annual",
+        "Coal and coke CO2 emissions, Portugal, Annual"
+      ]
+    },
+    {
+      "code_a": "3002",
+      "count": 264,
+      "examples": [
+        "Natural gas CO2 emissions, Vietnam, Annual",
+        "Natural gas CO2 emissions, Lithuania, Annual",
+        "Natural gas CO2 emissions, South Korea, Annual"
+      ]
+    },
+    {
+      "code_a": "4010",
+      "count": 264,
+      "examples": [
+        "Consumed natural gas CO2 emissions, Haiti, Annual",
+        "Consumed natural gas CO2 emissions, Oman, Annual",
+        "Consumed natural gas CO2 emissions, Tunisia, Annual"
+      ]
+    },
+    {
+      "code_a": "2890",
+      "count": 264,
+      "examples": [
+        "Other gases fossil fuel, Germany, East, Annual",
+        "Other gases fossil fuel, Dominica, Annual",
+        "Other gases fossil fuel, Iran, Annual"
+      ]
+    },
+    {
+      "code_a": "31",
+      "count": 264,
+      "examples": [
+        "Natural gas fossil fuel, North America, Annual",
+        "Natural gas fossil fuel, Taiwan, Annual",
+        "Natural gas fossil fuel, Haiti, Annual"
+      ]
+    },
+    {
+      "code_a": "30",
+      "count": 264,
+      "examples": [
+        "Coal fossil fuel, Grenada, Annual",
+        "Coal fossil fuel, Costa Rica, Annual",
+        "Coal fossil fuel, Palestinian Territories, Annual"
+      ]
+    },
+    {
+      "code_a": "32",
+      "count": 264,
+      "examples": [
+        "Petroleum fossil fuel, Comoros, Annual",
+        "Petroleum fossil fuel, Grenada, Annual",
+        "Petroleum fossil fuel, Cambodia, Annual"
+      ]
+    },
+    {
+      "code_a": "4006",
+      "count": 262,
+      "examples": [
+        "Petroleum and other liquids CO2 emissions, Nepal, Annual",
+        "Petroleum and other liquids CO2 emissions, Saudi Arabia, Annual",
+        "Petroleum and other liquids CO2 emissions, Dominica, Annual"
+      ]
+    },
+    {
+      "code_a": "8399",
+      "count": 247,
+      "examples": [
+        "Ethane non-refinery production, Western Sahara, Annual",
+        "Ethane non-refinery production, Guinea, Annual",
+        "Ethane non-refinery production, Romania, Annual"
+      ]
+    },
+    {
+      "code_a": "6799",
+      "count": 247,
+      "examples": [
+        "LPG non-refinery production, Tuvalu, Annual",
+        "LPG non-refinery production, Non-OPEC, Annual",
+        "LPG non-refinery production, Saint Pierre and Miquelon, Annual"
+      ]
+    },
+    {
+      "code_a": "6798",
+      "count": 246,
+      "examples": [
+        "LPG and ethane refinery production, Saint Vincent/Grenadines, Annual",
+        "LPG and ethane refinery production, Macau, Annual",
+        "LPG and ethane refinery production, Indonesia, Annual"
+      ]
+    },
+    {
+      "code_a": "787",
+      "count": 42,
+      "examples": [
+        "U.S. petroleum and other liquids gross imports, Bahrain, Monthly",
+        "U.S. petroleum and other liquids gross imports, OPEC - South America, Monthly",
+        "U.S. petroleum and other liquids gross imports, Germany, Monthly"
+      ]
+    },
+    {
+      "code_a": "78",
+      "count": 21,
+      "examples": [
+        "OECD petroleum and other liquids gross imports from OPEC, Kuwait, Monthly",
+        "OECD petroleum and other liquids gross imports from OPEC, OPEC - Africa, Monthly",
+        "OECD petroleum and other liquids gross imports from OPEC, Libya, Monthly"
+      ]
+    },
+    {
+      "code_a": "784",
+      "count": 18,
+      "examples": [
+        "Italy petroleum and other liquids gross imports, Kuwait, Monthly",
+        "Italy petroleum and other liquids gross imports, Gabon, Monthly",
+        "Italy petroleum and other liquids gross imports, Qatar, Monthly"
+      ]
+    },
+    {
+      "code_a": "785",
+      "count": 18,
+      "examples": [
+        "Japan petroleum and other liquids gross imports, Iran, Monthly",
+        "Japan petroleum and other liquids gross imports, Algeria, Monthly",
+        "Japan petroleum and other liquids gross imports, Venezuela, Monthly"
+      ]
+    },
+    {
+      "code_a": "782",
+      "count": 18,
+      "examples": [
+        "France petroleum and other liquids gross imports, Congo-Brazzaville, Monthly",
+        "France petroleum and other liquids gross imports, Venezuela, Monthly",
+        "France petroleum and other liquids gross imports, Iran, Monthly"
+      ]
+    },
+    {
+      "code_a": "786",
+      "count": 18,
+      "examples": [
+        "South Korea petroleum and other liquids gross imports, Gabon, Monthly",
+        "South Korea petroleum and other liquids gross imports, Venezuela, Monthly",
+        "South Korea petroleum and other liquids gross imports, Iran, Monthly"
+      ]
+    },
+    {
+      "code_a": "783",
+      "count": 18,
+      "examples": [
+        "Germany petroleum and other liquids gross imports, Equatorial Guinea, Monthly",
+        "Germany petroleum and other liquids gross imports, Nigeria, Monthly",
+        "Germany petroleum and other liquids gross imports, Venezuela, Monthly"
+      ]
+    },
+    {
+      "code_a": "781",
+      "count": 18,
+      "examples": [
+        "OECD Europe petroleum and other liquids gross imports, Iran, Monthly",
+        "OECD Europe petroleum and other liquids gross imports, Persian Gulf, Monthly",
+        "OECD Europe petroleum and other liquids gross imports, Iraq, Monthly"
+      ]
+    },
+    {
+      "code_a": "788",
+      "count": 18,
+      "examples": [
+        "Canada petroleum and other liquids gross imports, Venezuela, Monthly",
+        "Canada petroleum and other liquids gross imports, Libya, Monthly",
+        "Canada petroleum and other liquids gross imports, Congo-Brazzaville, Monthly"
+      ]
+    },
+    {
+      "code_a": "789",
+      "count": 18,
+      "examples": [
+        "United Kingdom petroleum and other liquids gross imports, OPEC - Africa, Monthly",
+        "United Kingdom petroleum and other liquids gross imports, Iran, Monthly",
+        "United Kingdom petroleum and other liquids gross imports, Nigeria, Monthly"
+      ]
+    }
+  ],
+  "intl_code_b": [
+    {
+      "code_b": "2",
+      "count": 30013,
+      "examples": [
+        "Electricity net consumption, Russia, Annual",
+        "Other refined products consumption, Bolivia, Annual",
+        "Coal consumption, Netherlands, Annual"
+      ]
+    },
+    {
+      "code_b": "1",
+      "count": 27700,
+      "examples": [
+        "Other liquids production, Palestinian Territories, Quarterly",
+        "Total energy production from nuclear, Serbia, Annual",
+        "Biodiesel production, Tonga, Annual"
+      ]
+    },
+    {
+      "code_b": "3",
+      "count": 12860,
+      "examples": [
+        "Ethane imports, Singapore, Annual",
+        "Metallurgical coke imports, Finland, Annual",
+        "LPG imports, Ecuador, Annual"
+      ]
+    },
+    {
+      "code_b": "4",
+      "count": 12653,
+      "examples": [
+        "Electricity exports, Kuwait, Annual",
+        "Electricity exports, Gambia, The, Annual",
+        "LPG exports, The Bahamas, Annual"
+      ]
+    },
+    {
+      "code_b": "12",
+      "count": 12376,
+      "examples": [
+        "Other gases fossil fuel, Germany, East, Annual",
+        "Renewable electricity net generation, Togo, Annual",
+        "Geothermal electricity net generation, Saint Lucia, Annual"
+      ]
+    },
+    {
+      "code_b": "7",
+      "count": 3428,
+      "examples": [
+        "Hydroelectricity installed capacity, Papua New Guinea, Annual",
+        "Nuclear electricity installed capacity, Mauritania, Annual",
+        "Tide and wave electricity installed capacity, North America, Annual"
+      ]
+    },
+    {
+      "code_b": "8",
+      "count": 1847,
+      "examples": [
+        "Natural gas CO2 emissions, Vietnam, Annual",
+        "Consumed natural gas CO2 emissions, Haiti, Annual",
+        "Natural gas CO2 emissions, South Korea, Annual"
+      ]
+    },
+    {
+      "code_b": "23",
+      "count": 1044,
+      "examples": [
+        "Electricity net imports, France, Annual",
+        "Electricity net imports, North America, Annual",
+        "Electricity net imports, Asia & Oceania, Annual"
+      ]
+    },
+    {
+      "code_b": "13",
+      "count": 776,
+      "examples": [
+        "Bunker fuel consumption, United States, Annual",
+        "Bunker distillate fuel oil consumption, Hong Kong, Annual",
+        "Bunker residual fuel oil consumption, Puerto Rico, Annual"
+      ]
+    },
+    {
+      "code_b": "33",
+      "count": 530,
+      "examples": [
+        "Energy consumption per capita, Tuvalu, Annual",
+        "Population, Argentina, Annual",
+        "Energy consumption per capita, OECD - Europe, Annual"
+      ]
+    },
+    {
+      "code_b": "34",
+      "count": 530,
+      "examples": [
+        "GDP at purchasing power parities, Malta, Annual",
+        "Energy consumption per GDP, Solomon Islands, Annual",
+        "GDP at purchasing power parities, Iran, Annual"
+      ]
+    },
+    {
+      "code_b": "6",
+      "count": 265,
+      "examples": [
+        "Coal reserves, Grenada, Annual",
+        "Coal reserves, Ukraine, Annual",
+        "Coal reserves, Vanuatu, Annual"
+      ]
+    },
+    {
+      "code_b": "9",
+      "count": 264,
+      "examples": [
+        "Electricity distribution losses, Georgia, Annual",
+        "Electricity distribution losses, Rwanda, Annual",
+        "Electricity distribution losses, Malta, Annual"
+      ]
+    },
+    {
+      "code_b": "5",
+      "count": 148,
+      "examples": [
+        "Petroleum and other liquids stocks, OECD - Asia And Oceania, Annual",
+        "Petroleum and other liquids stocks, New Zealand, Monthly",
+        "Petroleum and other liquids stocks, World, Annual"
+      ]
+    }
+  ],
+  "intl_production_by_units": [
+    {
+      "units": "thousand barrels per day",
+      "count": 7779
+    },
+    {
+      "units": "quadrillion Btu",
+      "count": 5288
+    },
+    {
+      "units": "terajoules",
+      "count": 3412
+    },
+    {
+      "units": "million metric tons of oil equivalent",
+      "count": 3412
+    },
+    {
+      "units": "1000 metric tons",
+      "count": 3059
+    },
+    {
+      "units": "thousand short tons",
+      "count": 1855
+    },
+    {
+      "units": "billion cubic feet",
+      "count": 1056
+    },
+    {
+      "units": "billion cubic meters",
+      "count": 1056
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "crude_oil_production_intl.parquet": {
+    "path": "C:\\Users\\Shrisha S S\\Downloads\\BDA PORJECT\\Data\\processed\\eia_curated\\crude_oil_production_intl.parquet",
+    "series_count": 522,
+    "rows": 19664
+  },
+  "crude_oil_production_us.parquet": {
+    "path": "C:\\Users\\Shrisha S S\\Downloads\\BDA PORJECT\\Data\\processed\\eia_curated\\crude_oil_production_us.parquet",
+    "series_count": 506,
+    "rows": 104909
+  },
+  "natural_gas_production.parquet": {
+    "path": "C:\\Users\\Shrisha S S\\Downloads\\BDA PORJECT\\Data\\processed\\eia_curated\\natural_gas_production.parquet",
+    "series_count": 973,
+    "rows": 103621
+  },
+  "oil_gas_prices.parquet": {
+    "path": "C:\\Users\\Shrisha S S\\Downloads\\BDA PORJECT\\Data\\processed\\eia_curated\\oil_gas_prices.parquet",
+    "series_count": 2086,
+    "rows": 193633
+  }
+}

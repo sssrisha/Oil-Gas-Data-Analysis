@@ -1,0 +1,25 @@
+{
+  "source": "Volve_Production_data",
+  "file": "Volve production data.xlsx",
+  "licence": "Equinor Open Data Licence (credit Equinor; no resale)",
+  "monthly_units_row": {
+    "Wellbore name": null,
+    "NPDCode": null,
+    "Year": null,
+    "Month": null,
+    "On Stream": "hrs",
+    "Oil": "Sm3",
+    "Gas": "Sm3",
+    "Water": "Sm3",
+    "GI": "Sm3",
+    "WI": "Sm3"
+  },
+  "daily_units": {
+    "status": "assumed same, UNVERIFIED",
+    "on_stream_hrs": "hrs (assumed same, UNVERIFIED)",
+    "bore_oil_vol": "Sm3 (assumed same, UNVERIFIED)",
+    "bore_gas_vol": "Sm3 (assumed same, UNVERIFIED)",
+    "bore_wat_vol": "Sm3 (assumed same, UNVERIFIED)",
+    "bore_wi_vol": "Sm3 (assumed same, UNVERIFIED)"
+  }
+}

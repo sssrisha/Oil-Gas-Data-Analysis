@@ -1,0 +1,10 @@
+pyspark
+pandas
+openpyxl
+pyarrow
+pyyaml
+pymongo
+streamlit
+plotly
+scikit-learn
+pytest
