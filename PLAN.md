@@ -15,9 +15,9 @@ Owners: Srisha = data engineering, storage, dashboard. Nidhishree = analytics (S
 4. [x] EIA curated series approved by Srisha.
 5. [x] Storage: local/hdfs switch; MongoDB dataset catalogue.
 6. [x] Hand-off tables for Nidhishree (cleaned Parquet with fixed column names; documented in docs/interfaces.md).
-7. [ ] Analytics results from Nidhishree written back as Parquet result tables.
+7. [x] Analytics results from Nidhishree written back as Parquet result tables.
 8. [x] Dashboard: pages for datasets, queries, production, operations, anomalies, drilling, EIA/world map, and offline natural-language query translation.
-9. [ ] End-to-end run and tests; final report with data sources and licences.
+9. [x] End-to-end run and tests; final report with data sources and licences.
 
 ## Definition of done for every task
 Code runs from repo root; numbers printed come from real runs; report file written; open questions listed; nothing invented.
